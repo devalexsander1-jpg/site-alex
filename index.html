@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ✏️ Troque título e descrição pelos seus -->
+  <title>Alex — Desenvolvedor Web | Sites e landing pages</title>
+  <meta name="description" content="Crio sites, landing pages e sistemas web rápidos, bonitos e pensados para converter. Veja meus projetos e fale comigo.">
+  <meta name="theme-color" content="#19191e">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Prévia ao compartilhar o link (WhatsApp, LinkedIn etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Alex — Desenvolvedor Web">
+  <meta property="og:description" content="Sites, landing pages e sistemas web rápidos e pensados para converter.">
+  <!-- ✏️ Depois do deploy: crie assets/og.jpg (1200x630) e troque pelo seu domínio -->
+  <meta property="og:image" content="https://SEU-DOMINIO.vercel.app/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Ícones reutilizáveis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="top">
+  <div class="container header__inner">
+    <a href="#top" class="logo" aria-label="Início"><span class="logo__dot"></span>alex.dev</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#processo">Como trabalho</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#contato" class="btn">Fale comigo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <span class="hero__dot" style="top:150px;left:42%" aria-hidden="true"></span>
+    <div class="container hero__grid">
+      <div>
+        <p class="hero__tag reveal"><span class="pulse"></span>Disponível para novos projetos</p>
+        <h1 class="reveal" style="--d:80ms">
+          Sites que trabalham<br>por você, todos<br>os <span class="highlight">dias
+            <span class="highlight__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          </span>
+        </h1>
+        <p class="lead reveal" style="--d:160ms">
+          Sou Alex, desenvolvedor web. Crio landing pages, sites e sistemas rápidos no celular,
+          bem posicionados no Google e pensados para transformar visita em cliente.
+        </p>
+        <div class="hero__socials reveal" style="--d:240ms">
+          <a class="chip-link" data-link="github" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>GitHub</a>
+          <a class="chip-link" data-link="linkedin" target="_blank" rel="noopener"><svg><use href="#i-linkedin"/></svg>LinkedIn</a>
+          <a class="chip-link" data-link="instagram" target="_blank" rel="noopener"><svg><use href="#i-instagram"/></svg>Instagram</a>
+        </div>
+      </div>
+
+      <!-- Formulário em etapas: no final abre o WhatsApp com a mensagem pronta -->
+      <form class="stepper reveal" style="--d:200ms" id="stepper" novalidate>
+        <p class="stepper__count">Etapa <span data-step-num>1</span> de 3</p>
+        <h2>Vamos tirar sua ideia do papel</h2>
+        <p class="stepper__sub">Leva menos de 1 minuto.</p>
+        <div class="stepper__bar" aria-hidden="true"><span class="is-done"></span><span></span><span></span></div>
+
+        <fieldset class="step is-active" data-step="1" style="border:0;padding:0;margin:0">
+          <legend class="step__q">O que você precisa?</legend>
+          <div class="options">
+            <label class="option"><input type="radio" name="tipo" value="Landing page"><span class="option__radio"></span>Landing page</label>
+            <label class="option"><input type="radio" name="tipo" value="Site institucional"><span class="option__radio"></span>Site institucional</label>
+            <label class="option"><input type="radio" name="tipo" value="Loja virtual"><span class="option__radio"></span>Loja virtual</label>
+            <label class="option"><input type="radio" name="tipo" value="Sistema / aplicação web"><span class="option__radio"></span>Sistema / aplicação web</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step="2" style="border:0;padding:0;margin:0">
+          <legend class="step__q">Para quando?</legend>
+          <div class="options">
+            <label class="option"><input type="radio" name="prazo" value="O quanto antes"><span class="option__radio"></span>O quanto antes</label>
+            <label class="option"><input type="radio" name="prazo" value="Nas próximas semanas"><span class="option__radio"></span>Nas próximas semanas</label>
+            <label class="option"><input type="radio" name="prazo" value="Ainda estou planejando"><span class="option__radio"></span>Ainda estou planejando</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step="3" style="border:0;padding:0;margin:0">
+          <legend class="step__q">Como posso te chamar?</legend>
+          <div class="field">
+            <label for="f-nome">Seu nome</label>
+            <input id="f-nome" name="nome" type="text" placeholder="Ex.: Mariana" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="f-msg">Conte um pouco do projeto <span style="color:var(--muted)">(opcional)</span></label>
+            <textarea id="f-msg" name="mensagem" placeholder="Ex.: preciso de uma página para lançar meu curso"></textarea>
+          </div>
+        </fieldset>
+
+        <p class="stepper__error" data-error role="alert"></p>
+        <div class="stepper__actions">
+          <button type="button" class="btn btn--ghost" data-back hidden aria-label="Voltar">←</button>
+          <button type="button" class="btn" data-next>Continuar</button>
+        </div>
+        <p class="stepper__note">Você será levado ao WhatsApp com a mensagem pronta.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= TECNOLOGIAS ================= -->
+  <section class="stack">
+    <div class="container">
+      <p class="eyebrow--line reveal"><span class="eyebrow">Ferramentas</span></p>
+      <h2 class="stack__title reveal" style="font-family:var(--font-body);font-weight:500">Tecnologias que uso no dia a dia</h2>
+    </div>
+    <div class="marquee reveal" aria-label="Tecnologias">
+      <!-- ✏️ Edite a lista de tecnologias em script.js (CONFIG.stack) -->
+      <div class="marquee__track" id="stack-track"></div>
+    </div>
+  </section>
+
+  <div class="panel">
+    <!-- ================= SOBRE ================= -->
+    <section class="about" id="sobre">
+      <div class="container about__grid">
+        <div class="about__photo reveal">
+          <!-- ✏️ Para trocar a foto, substitua assets/foto.webp -->
+          <img src="assets/foto.webp" alt="Foto de Alex sorrindo, de camisa preta" width="1086" height="1448" onerror="this.remove()">
+          <span class="about__initials" aria-hidden="true">A</span>
+        </div>
+        <div>
+          <span class="eyebrow reveal">Sobre mim</span>
+          <h2 class="section-title reveal" style="--d:80ms">Prazer, eu sou Alex.</h2>
+          <!-- ✏️ Escreva sua história aqui -->
+          <p class="lead reveal" style="--d:140ms">
+            Sou desenvolvedor web e ajudo pequenos negócios, profissionais e empresas a terem
+            uma presença digital que realmente gera resultado. Cuido de tudo: do layout ao código,
+            da velocidade ao SEO, até o site estar no ar.
+          </p>
+          <p class="lead reveal" style="--d:200ms">
+            Gosto de entregar com prazo claro, comunicação direta e um código que você não vai
+            precisar refazer daqui a seis meses.
+          </p>
+          <div class="stats">
+            <!-- ✏️ Só números reais: atualize conforme for entregando projetos -->
+            <div class="stat reveal"><b data-count="2">0</b><span>sistemas completos no ar</span></div>
+            <div class="stat reveal" style="--d:80ms"><b data-count="110">0<em>+</em></b><span>testes automatizados no PedeJá</span></div>
+            <div class="stat reveal" style="--d:160ms"><b data-count="0">0</b><span>apps para instalar: tudo roda no navegador</span></div>
+            <div class="stat reveal" style="--d:240ms"><b data-count="100">0<em>%</em></b><span>pensado para o celular</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESSO ================= -->
+    <section class="process" id="processo">
+      <div class="container process__grid">
+        <div class="process__aside">
+          <span class="eyebrow">Como trabalho</span>
+          <h2 class="section-title scrub" data-scrub>Do primeiro papo ao site no ar, sem enrolação</h2>
+          <p class="lead">Um processo simples e transparente. Você sabe o que acontece em cada etapa e quando vai receber.</p>
+        </div>
+        <ol class="steps" style="list-style:none;margin:0;padding:0">
+          <li class="step-item reveal">
+            <div class="step-item__icon"><span class="step-item__num">1</span><svg><use href="#i-chat"/></svg></div>
+            <div><h3>Conversa</h3><p>Entendo seu negócio, seu público e o objetivo do site. Sem formulário enorme: uma conversa rápida resolve.</p></div>
+          </li>
+          <li class="step-item reveal">
+            <div class="step-item__icon"><span class="step-item__num">2</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
+            <div><h3>Proposta</h3><p>Você recebe escopo, prazo e valor por escrito. Só começo depois que estiver tudo claro.</p></div>
+          </li>
+          <li class="step-item reveal">
+            <div class="step-item__icon"><span class="step-item__num">3</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+            <div><h3>Design</h3><p>Monto o layout com a sua identidade visual e te mostro antes de programar.</p></div>
+          </li>
+          <li class="step-item reveal">
+            <div class="step-item__icon"><span class="step-item__num">4</span><svg><use href="#i-code"/></svg></div>
+            <div><h3>Desenvolvimento</h3><p>Código limpo, rápido e responsivo. Você acompanha a evolução por um link de prévia.</p></div>
+          </li>
+          <li class="step-item reveal">
+            <div class="step-item__icon"><span class="step-item__num">5</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+            <div><h3>Publicação</h3><p>Coloco o site no ar com domínio, SSL e Google Analytics configurados, e testo tudo antes de entregar.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= DIFERENCIAIS ================= -->
+    <section class="features">
+      <div class="bigline" data-marquee-scroll>
+        <span class="light">Bonito de ver.</span> <span class="bold">Feito para converter.</span>
+      </div>
+      <div class="container tabs" data-tabs>
+        <div class="tabs__visual reveal">
+          <div class="tabs__panel is-active">
+            <div class="mock">
+              <div class="mock__bar"><i></i><i></i><i></i></div>
+              <div class="mock__score">
+                <div><b>98</b>Performance</div>
+                <div><b>100</b>SEO</div>
+                <div><b>96</b>Acessibilidade</div>
+              </div>
+            </div>
+          </div>
+          <div class="tabs__panel">
+            <div class="mock">
+              <div class="mock__bar"><i></i><i></i><i></i></div>
+              <div class="mock__body">
+                <div class="mock__line mock__line--y"></div>
+                <div class="mock__line" style="width:80%"></div>
+                <div class="mock__line" style="width:60%"></div>
+                <div class="mock__row"><div class="mock__box"></div><div class="mock__box"></div><div class="mock__box"></div></div>
+                <div class="mock__line mock__line--t" style="width:35%;height:28px;border-radius:14px"></div>
+              </div>
+            </div>
+          </div>
+          <div class="tabs__panel">
+            <div class="mock">
+              <div class="mock__bar"><i></i><i></i><i></i></div>
+              <div class="mock__body mock__code">
+                <div><span class="k">const</span> site = {</div>
+                <div>&nbsp;&nbsp;rapido: <span class="k">true</span>,</div>
+                <div>&nbsp;&nbsp;responsivo: <span class="k">true</span>,</div>
+                <div>&nbsp;&nbsp;dono: <span class="s">"você"</span></div>
+                <div>};</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tabs__list" role="tablist">
+          <button class="tab is-active" role="tab" aria-selected="true">
+            <div class="tab__title">Rápido no celular</div>
+            <div class="tab__body"><div><p>Páginas leves, que carregam em segundos até no 4G. Google gosta, seu cliente também.</p><div class="tab__progress"><span></span></div></div></div>
+          </button>
+          <button class="tab" role="tab" aria-selected="false">
+            <div class="tab__title">Design que guia a ação</div>
+            <div class="tab__body"><div><p>Cada seção tem um objetivo: explicar, convencer e levar ao contato. Nada de enfeite sem função.</p><div class="tab__progress"><span></span></div></div></div>
+          </button>
+          <button class="tab" role="tab" aria-selected="false">
+            <div class="tab__title">Código que é seu</div>
+            <div class="tab__body"><div><p>Você fica com o código e os acessos. Sem amarras, sem mensalidade escondida.</p><div class="tab__progress"><span></span></div></div></div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= PROJETOS ================= -->
+  <section class="projects" id="projetos">
+    <div class="container">
+      <div class="projects__head">
+        <span class="eyebrow reveal">Portfólio</span>
+        <h2 class="section-title reveal" style="--d:80ms">Projetos que já estão no ar</h2>
+        <p class="lead reveal" style="--d:140ms">Uma seleção de trabalhos recentes. Passe o mouse para ver a página rolar.</p>
+      </div>
+      <div class="filters reveal" id="filters"></div>
+      <!-- ✏️ Os projetos são editados em script.js (CONFIG.projetos) -->
+      <div class="grid-projects" id="projects-grid"></div>
+      <div class="projects__cta reveal">
+        <a href="#contato" class="btn">Quero um site assim</a>
+        <small>Resposta em até 1 dia útil.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="faq" id="faq">
+    <div class="container faq__grid">
+      <div>
+        <span class="eyebrow reveal">Dúvidas?</span>
+        <h2 class="section-title reveal" style="--d:80ms">Perguntas frequentes</h2>
+      </div>
+      <div class="faq__list">
+        <details class="qa reveal">
+          <summary>Quanto tempo leva para fazer um site?</summary>
+          <p>Uma landing page costuma ficar pronta em 3 a 7 dias. Sites institucionais levam de 2 a 4 semanas, dependendo do número de páginas. O prazo exato vai na proposta.</p>
+        </details>
+        <details class="qa reveal">
+          <summary>Quanto custa?</summary>
+          <p>Depende do escopo. Depois de uma conversa rápida eu envio uma proposta com valor fechado, sem surpresas no meio do caminho.</p>
+        </details>
+        <details class="qa reveal">
+          <summary>O que eu preciso enviar para começar?</summary>
+          <p>Seu logo, as cores da marca (se tiver) e os textos principais. Se ainda não tiver os textos, te ajudo a organizar o conteúdo.</p>
+        </details>
+        <details class="qa reveal">
+          <summary>O site vai funcionar bem no celular?</summary>
+          <p>Sim. Todo projeto é pensado primeiro para o celular e testado em diferentes tamanhos de tela antes da entrega.</p>
+        </details>
+        <details class="qa reveal">
+          <summary>Você cuida da hospedagem e do domínio?</summary>
+          <p>Posso cuidar de tudo ou publicar na hospedagem que você já usa. Os acessos ficam sempre no seu nome.</p>
+        </details>
+        <details class="qa reveal">
+          <summary>Posso pedir alterações depois que o site estiver no ar?</summary>
+          <p>Pode. Cada projeto inclui uma rodada de ajustes, e depois disso faço manutenção avulsa ou mensal, como preferir.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA / CONTATO ================= -->
+  <section class="cta" id="contato">
+    <div class="container">
+      <div class="cta__box reveal">
+        <h2>Bora tirar seu<br>projeto do papel?</h2>
+        <p class="lead">Me conta o que você precisa. Respondo em até 1 dia útil com os próximos passos.</p>
+        <div class="cta__actions">
+          <a class="btn" data-link="whatsapp" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
+          <a class="btn btn--ghost" data-link="email"><svg width="18" height="18"><use href="#i-mail"/></svg>Enviar e-mail</a>
+        </div>
+        <p class="cta__email">ou escreva para <a data-link="email" data-show="email"></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© <span id="year"></span> Alex · Desenvolvedor Web</span>
+    <div class="footer__links">
+      <a data-link="github" target="_blank" rel="noopener">GitHub</a>
+      <a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" data-link="whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-chat"/></svg></a>
+
+<script src="script.js"></script>
+</body>
+</html>
