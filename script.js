@@ -12,36 +12,11 @@ const CONFIG = {
   // Mensagem padrão dos botões de WhatsApp
   mensagemWhatsapp: "Olá, Alex! Vi seu site e quero conversar sobre um projeto.",
 
-  // Tecnologias que aparecem na faixa animada
-  stack: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Vite", "Tailwind", "Node.js", "Fastify", "Express", "PostgreSQL", "Prisma", "Supabase", "Stripe", "Three.js", "IA / Claude API", "PWA", "Git"],
+  // Tecnologias que aparecem na faixa animada (só as usadas no PedeJá e no Vimerc)
+  stack: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Vite", "Tailwind", "Node.js", "Fastify", "Express", "PostgreSQL", "Prisma", "Supabase", "Stripe", "Three.js", "IA / Claude API", "PWA", "Vitest", "Git"],
 
-  // Projetos do portfólio.
-  // imagem: caminho de um print da página (ex.: "assets/projetos/loja.jpg"). Um print alto
-  //         fica ótimo, porque a imagem rola quando o mouse passa por cima.
-  //         Se deixar vazio, aparece uma capa colorida com o nome do projeto.
-  // cor: duas cores para a capa automática.
-  projetos: [
-    {
-      titulo: "Vimerc",
-      descricao: "App de criação de conteúdo com IA para criadores e influenciadores: a pessoa escolhe o nicho, descreve a ideia e recebe gancho, roteiro, legenda e hashtags prontos. Tem login, planos pagos e gamificação.",
-      categoria: "Aplicação web",
-      tags: ["React", "TypeScript", "Node.js", "Supabase", "Stripe", "IA"],
-      imagem: "assets/projetos/vimerc.jpg",
-      cor: ["#7c34ed", "#33105a"],
-      link: "https://www.vimerc.com.br",
-      codigo: "",
-    },
-    {
-      titulo: "PedeJá",
-      descricao: "Sistema de pedidos por QR Code para bares e restaurantes: o cliente pede e paga pelo celular, sem instalar app, e o pedido cai na hora no painel do estabelecimento. Tem cardápio com pratos em 3D e realidade aumentada, pagamento por Pix e planos por assinatura.",
-      categoria: "SaaS",
-      tags: ["React", "TypeScript", "Fastify", "PostgreSQL", "Prisma", "3D / AR"],
-      imagem: "assets/projetos/pedeja-site.jpg",
-      cor: ["#ff6b1a", "#3a1d0b"],
-      link: "https://sistema-atendimento-9b9r.onrender.com/landing",
-      codigo: "",
-    },
-  ],
+  // Os projetos (estudos de caso) ficam direto no index.html, na seção #projetos,
+  // para que o Google e as prévias de link consigam ler o conteúdo.
 };
 
 /* =========================================================
@@ -80,46 +55,18 @@ const track = $("#stack-track");
 const items = CONFIG.stack.map((t) => `<span class="marquee__item">${t}</span>`).join("");
 track.innerHTML = items + items.replaceAll('class="marquee__item"', 'class="marquee__item" aria-hidden="true"');
 
-/* ---------- Projetos + filtros ---------- */
-const grid = $("#projects-grid");
-const escape = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-grid.innerHTML = CONFIG.projetos
-  .map((p, i) => {
-    const [c1, c2] = p.cor || ["#32696f", "#122325"];
-    const thumb = p.imagem
-      ? `<img src="${escape(p.imagem)}" alt="Página do projeto ${escape(p.titulo)}" loading="lazy">`
-      : `<div class="project__cover" style="background:linear-gradient(135deg, ${c1}, ${c2})">${escape(p.titulo)}</div>`;
-    const linkSite = p.link ? `<a href="${escape(p.link)}" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Ver site</a>` : "";
-    const linkCode = p.codigo ? `<a href="${escape(p.codigo)}" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>Código</a>` : "";
-    return `
-      <article class="project reveal" style="--d:${(i % 3) * 80}ms" data-cat="${escape(p.categoria)}">
-        <div class="project__thumb">${thumb}</div>
-        <div class="project__info">
-          <div class="project__tags">${p.tags.map((t) => `<span>${escape(t)}</span>`).join("")}</div>
-          <h3>${escape(p.titulo)}</h3>
-          <p>${escape(p.descricao)}</p>
-          <div class="project__links">${linkSite}${linkCode}</div>
-        </div>
-      </article>`;
-  })
-  .join("");
-
-const categorias = ["Todos", ...new Set(CONFIG.projetos.map((p) => p.categoria))];
-const filters = $("#filters");
-// Com poucos projetos o filtro não ajuda, então só aparece a partir de 4
-if (CONFIG.projetos.length < 4) filters.remove();
-filters.innerHTML = categorias
-  .map((c, i) => `<button class="filter${i === 0 ? " is-active" : ""}" data-filter="${escape(c)}">${escape(c)}</button>`)
-  .join("");
-filters.addEventListener("click", (e) => {
-  const btn = e.target.closest(".filter");
-  if (!btn) return;
-  $$(".filter", filters).forEach((b) => b.classList.toggle("is-active", b === btn));
-  const cat = btn.dataset.filter;
-  $$(".project", grid).forEach((card) => {
-    card.classList.toggle("is-hidden", cat !== "Todos" && card.dataset.cat !== cat);
-  });
+/* ---------- Peso real do código desta página (aba "Rápido no celular") ---------- */
+// Soma o que o navegador baixou de HTML, CSS e JS deste site (sem fontes e imagens).
+window.addEventListener("load", () => {
+  const alvo = $("[data-peso]");
+  if (!alvo || !performance.getEntriesByType) return;
+  const nav = performance.getEntriesByType("navigation")[0];
+  const recursos = performance.getEntriesByType("resource").filter((r) =>
+    r.name.startsWith(location.origin) && /\.(css|js)(\?|$)/.test(r.name)
+  );
+  // encodedBodySize = tamanho baixado (já comprimido), igual com ou sem cache
+  const bytes = [nav, ...recursos].reduce((t, r) => t + ((r && r.encodedBodySize) || 0), 0);
+  if (bytes > 0) alvo.textContent = `"${Math.max(1, Math.round(bytes / 1024))} KB"`;
 });
 
 /* ---------- Animação de entrada ---------- */
@@ -137,6 +84,10 @@ const revealObs = new IntersectionObserver(
 $$(".reveal").forEach((el) => revealObs.observe(el));
 
 /* ---------- Contadores ---------- */
+// O número real já está no HTML. Só zera para animar se houver animação,
+// e o contador começa assim que o número entra na tela.
+const contadores = $$("[data-count]");
+if (!reduceMotion) contadores.forEach((el) => (el.innerHTML = "0" + (el.querySelector("em")?.outerHTML || "")));
 const countObs = new IntersectionObserver(
   (entries) => {
     entries.forEach((en) => {
@@ -157,9 +108,9 @@ const countObs = new IntersectionObserver(
       requestAnimationFrame(tick);
     });
   },
-  { threshold: 0.5 }
+  { threshold: 0.1 }
 );
-$$("[data-count]").forEach((el) => countObs.observe(el));
+contadores.forEach((el) => countObs.observe(el));
 
 /* ---------- Título que “acende” palavra por palavra ---------- */
 const scrub = $("[data-scrub]");
@@ -208,18 +159,39 @@ if (tabsRoot) {
   let atual = 0;
   let inicio = performance.now();
   let visivel = false;
+  // Pausa enquanto o mouse está em cima ou o foco do teclado está nas abas,
+  // e para de vez quando a pessoa escolhe uma aba (WCAG 2.2.2)
+  let pausado = false;
+  let parado = false;
 
-  const ativar = (i) => {
+  const ativar = (i, focar = false) => {
     atual = i;
     inicio = performance.now();
     tabs.forEach((t, j) => {
       t.classList.toggle("is-active", j === i);
       t.setAttribute("aria-selected", j === i);
+      t.tabIndex = j === i ? 0 : -1;
       $(".tab__progress span", t).style.width = "0%";
     });
     panels.forEach((p, j) => p.classList.toggle("is-active", j === i));
+    if (focar) tabs[i].focus();
   };
-  tabs.forEach((t, i) => t.addEventListener("click", () => ativar(i)));
+  tabs.forEach((t, i) => t.addEventListener("click", () => { parado = true; ativar(i); }));
+
+  // Setas do teclado trocam de aba
+  tabsRoot.addEventListener("keydown", (e) => {
+    const n = tabs.length;
+    const mapa = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    if (!(e.key in mapa) || !e.target.closest(".tab")) return;
+    e.preventDefault();
+    parado = true;
+    ativar((atual + mapa[e.key] + n) % n, true);
+  });
+
+  tabsRoot.addEventListener("mouseenter", () => (pausado = true));
+  tabsRoot.addEventListener("mouseleave", () => (pausado = false));
+  tabsRoot.addEventListener("focusin", () => (pausado = true));
+  tabsRoot.addEventListener("focusout", () => (pausado = false));
 
   new IntersectionObserver(([en]) => {
     visivel = en.isIntersecting;
@@ -228,7 +200,11 @@ if (tabsRoot) {
 
   if (!reduceMotion) {
     const loop = (t) => {
-      if (visivel) {
+      if (parado) {
+        $(".tab__progress span", tabs[atual]).style.width = "100%";
+        return;
+      }
+      if (visivel && !pausado) {
         const p = Math.min((t - inicio) / DUR, 1);
         $(".tab__progress span", tabs[atual]).style.width = p * 100 + "%";
         if (p >= 1) ativar((atual + 1) % tabs.length);

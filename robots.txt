@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://site-alex-amber.vercel.app/sitemap.xml

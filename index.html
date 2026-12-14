@@ -3,26 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- ✏️ Troque título e descrição pelos seus -->
-  <title>Alex — Desenvolvedor Web | Sites e landing pages</title>
-  <meta name="description" content="Crio sites, landing pages e sistemas web rápidos, bonitos e pensados para converter. Veja meus projetos e fale comigo.">
+  <title>Alexsander Martins — Desenvolvedor web | Sites e sistemas sob medida</title>
+  <meta name="description" content="Desenvolvedor web. Crio landing pages, sites e sistemas web, do planejamento à publicação. Veja em detalhe como construí o PedeJá, o Vimerc e a página da banda Marginália, e o app de agendamento que estou desenvolvendo para um estúdio de treino.">
+  <meta name="author" content="Alexsander Martins Sales">
   <meta name="theme-color" content="#19191e">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <!-- Prévia ao compartilhar o link (WhatsApp, LinkedIn etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Alex — Desenvolvedor Web">
-  <meta property="og:description" content="Sites, landing pages e sistemas web rápidos e pensados para converter.">
-  <!-- ✏️ Se trocar de domínio, atualize os endereços abaixo -->
+  <meta property="og:site_name" content="Alexsander Martins">
+  <meta property="og:title" content="Alexsander Martins — Desenvolvedor web">
+  <meta property="og:description" content="Sites e sistemas web sob medida. Veja como construí o PedeJá, o Vimerc e a página da Marginália, e o app que estou desenvolvendo para um cliente.">
+  <!-- ✏️ Se trocar de domínio, atualize os endereços abaixo, no JSON-LD, em robots.txt e em sitemap.xml -->
   <link rel="canonical" href="https://site-alex-amber.vercel.app/">
   <meta property="og:url" content="https://site-alex-amber.vercel.app/">
   <meta property="og:image" content="https://site-alex-amber.vercel.app/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Alex, desenvolvedor web: sites que trabalham por você, todos os dias">
+  <meta property="og:image:alt" content="Alexsander Martins, desenvolvedor web: sites e sistemas que trabalham por você">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://site-alex-amber.vercel.app/assets/og.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alexsander Martins Sales",
+    "alternateName": "Alex",
+    "jobTitle": "Desenvolvedor web",
+    "url": "https://site-alex-amber.vercel.app/",
+    "image": "https://site-alex-amber.vercel.app/assets/foto.webp",
+    "email": "mailto:dev.alexsander1@gmail.com",
+    "knowsAbout": ["Desenvolvimento web", "React", "TypeScript", "Node.js", "PostgreSQL"],
+    "sameAs": [
+      "https://github.com/devalexsander1-jpg",
+      "https://www.linkedin.com/in/alexsander-martins-sales-3552ab436/",
+      "https://www.instagram.com/dev.alexsander1"
+    ]
+  }
+  </script>
+
+  <!-- Sem JavaScript, as animações de entrada ficam desligadas e tudo aparece -->
+  <script>document.documentElement.classList.add("js")</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,6 +53,8 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <!-- Ícones reutilizáveis -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -41,24 +66,27 @@
     <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
   </defs>
 </svg>
 
 <!-- ================= HEADER ================= -->
 <header class="header" id="top">
   <div class="container header__inner">
-    <a href="#top" class="logo" aria-label="Início"><span class="logo__dot"></span>alex.dev</a>
+    <a href="#top" class="logo" aria-label="Alexsander Martins, início"><span class="logo__dot"></span>alex.dev</a>
     <nav class="nav" aria-label="Principal">
+      <a href="#projetos" class="nav__keep">Projetos</a>
+      <a href="#servicos">Serviços</a>
       <a href="#sobre">Sobre</a>
       <a href="#processo">Como trabalho</a>
-      <a href="#projetos">Projetos</a>
       <a href="#faq">Dúvidas</a>
       <a href="#contato" class="btn">Fale comigo</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="conteudo">
   <!-- ================= HERO ================= -->
   <section class="hero">
     <span class="hero__dot" style="top:150px;left:42%" aria-hidden="true"></span>
@@ -66,18 +94,23 @@
       <div>
         <p class="hero__tag reveal"><span class="pulse"></span>Disponível para novos projetos</p>
         <h1 class="reveal" style="--d:80ms">
-          Sites que trabalham<br>por você, todos<br>os <span class="highlight">dias
+          Sites e sistemas<br>que trabalham<br>por <span class="highlight">você
             <span class="highlight__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
           </span>
         </h1>
         <p class="lead reveal" style="--d:160ms">
-          Sou Alex, desenvolvedor web. Crio landing pages, sites e sistemas rápidos no celular,
-          bem posicionados no Google e pensados para transformar visita em cliente.
+          Sou Alexsander, mas pode me chamar de Alex. Desenvolvo landing pages, sites e sistemas web,
+          do planejamento à publicação. Tenho três projetos no ar para você abrir e testar, entre eles um
+          sistema de pedidos para restaurantes e uma plataforma de conteúdo com IA, e estou desenvolvendo
+          um app de agendamento para um cliente.
         </p>
-        <div class="hero__socials reveal" style="--d:240ms">
-          <a class="chip-link" data-link="github" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>GitHub</a>
-          <a class="chip-link" data-link="linkedin" target="_blank" rel="noopener"><svg><use href="#i-linkedin"/></svg>LinkedIn</a>
-          <a class="chip-link" data-link="instagram" target="_blank" rel="noopener"><svg><use href="#i-instagram"/></svg>Instagram</a>
+        <div class="hero__actions reveal" style="--d:220ms">
+          <a href="#projetos" class="btn btn--ghost btn--sm">Ver os projetos<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="hero__socials reveal" style="--d:260ms">
+          <a class="chip-link" data-link="github" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          <a class="chip-link" data-link="linkedin" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+          <a class="chip-link" data-link="instagram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
         </div>
       </div>
 
@@ -88,7 +121,7 @@
         <p class="stepper__sub">Leva menos de 1 minuto.</p>
         <div class="stepper__bar" aria-hidden="true"><span class="is-done"></span><span></span><span></span></div>
 
-        <fieldset class="step is-active" data-step="1" style="border:0;padding:0;margin:0">
+        <fieldset class="step is-active" data-step="1">
           <legend class="step__q">O que você precisa?</legend>
           <div class="options">
             <label class="option"><input type="radio" name="tipo" value="Landing page"><span class="option__radio"></span>Landing page</label>
@@ -98,7 +131,7 @@
           </div>
         </fieldset>
 
-        <fieldset class="step" data-step="2" style="border:0;padding:0;margin:0">
+        <fieldset class="step" data-step="2">
           <legend class="step__q">Para quando?</legend>
           <div class="options">
             <label class="option"><input type="radio" name="prazo" value="O quanto antes"><span class="option__radio"></span>O quanto antes</label>
@@ -107,7 +140,7 @@
           </div>
         </fieldset>
 
-        <fieldset class="step" data-step="3" style="border:0;padding:0;margin:0">
+        <fieldset class="step" data-step="3">
           <legend class="step__q">Como posso te chamar?</legend>
           <div class="field">
             <label for="f-nome">Seu nome</label>
@@ -130,45 +163,399 @@
   </section>
 
   <!-- ================= TECNOLOGIAS ================= -->
-  <section class="stack">
+  <section class="stack" aria-labelledby="stack-title">
     <div class="container">
       <p class="eyebrow--line reveal"><span class="eyebrow">Ferramentas</span></p>
-      <h2 class="stack__title reveal" style="font-family:var(--font-body);font-weight:500">Tecnologias que uso no dia a dia</h2>
+      <h2 class="stack__title reveal" id="stack-title">Tecnologias que usei nos projetos abaixo</h2>
     </div>
-    <div class="marquee reveal" aria-label="Tecnologias">
+    <div class="marquee reveal">
       <!-- ✏️ Edite a lista de tecnologias em script.js (CONFIG.stack) -->
       <div class="marquee__track" id="stack-track"></div>
     </div>
   </section>
 
+  <!-- ================= ESTUDOS DE CASO ================= -->
+  <section class="projects" id="projetos">
+    <div class="container">
+      <div class="projects__head">
+        <span class="eyebrow reveal">Estudos de caso</span>
+        <h2 class="section-title reveal" style="--d:80ms">Quatro projetos, do problema à solução</h2>
+        <p class="lead reveal" style="--d:140ms">
+          Em vez de uma vitrine cheia de prints, prefiro mostrar em detalhe o que construí: o problema,
+          como funciona e as decisões por trás de cada parte. Dois são produtos meus, um é a página de uma banda e o último é um app que estou desenvolvendo para um cliente.
+        </p>
+      </div>
+
+      <!-- ===== PedeJá ===== -->
+      <article class="case" aria-labelledby="case-pedeja">
+        <div class="case__media reveal">
+          <div class="case__shot">
+            <img src="assets/projetos/pedeja.webp" alt="Página de apresentação do PedeJá, com o cardápio no celular, o prato em 3D e os planos" width="1200" height="4463" loading="lazy" decoding="async">
+          </div>
+          <p class="case__caption">Print real da página de apresentação. <span class="hover-only">Passe o mouse para rolar.</span></p>
+        </div>
+
+        <div class="case__body">
+          <p class="case__meta reveal">SaaS para restaurantes · Produto próprio</p>
+          <h3 class="case__title reveal" id="case-pedeja">PedeJá</h3>
+          <p class="case__status reveal"><span class="dot"></span>No ar · MVP completo</p>
+          <p class="case__intro reveal">
+            Cardápio e pedidos por QR Code para bares, restaurantes, quiosques e cafés.
+            O cliente pede pelo próprio celular e o pedido chega na hora ao painel da equipe.
+          </p>
+
+          <div class="case__block reveal">
+            <h4>O problema</h4>
+            <p>
+              Na espera pelo atendimento, o estabelecimento perde venda e o cliente se irrita: senta, espera
+              o cardápio, espera de novo para pedir e não sabe quando o pedido sai.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Como funciona</h4>
+            <ol class="case__flow">
+              <li>O cliente escaneia o QR Code da mesa. Abre no navegador, sem baixar app e sem criar conta.</li>
+              <li>Vê o cardápio com fotos e preços, monta o carrinho e escolhe pagar no local ou por Pix.</li>
+              <li>O pedido aparece na hora no painel, com aviso sonoro.</li>
+              <li>A equipe muda o status (recebido, em preparação, pronto) e o cliente acompanha ao vivo. Quando fica pronto, o celular dele avisa.</li>
+            </ol>
+            <p class="case__note">
+              No painel, o estabelecimento cadastra mesas e gera os QR Codes, edita o cardápio, marca produto esgotado,
+              acompanha as comandas abertas e o histórico de clientes. Os pratos também podem ser vistos em 3D e,
+              nos celulares compatíveis, em realidade aumentada sobre a mesa.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Decisões que tomei e por quê</h4>
+            <ul class="case__list">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>O cliente não consegue mudar o preço.</b> O total é sempre recalculado no servidor, e o preço fica registrado no pedido, mesmo que o cardápio mude depois.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Uma foto do QR Code não basta para pedir de casa.</b> O QR abre uma sessão da mesa com prazo de validade e limite de pedidos.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Cada estabelecimento é uma ilha.</b> Um nunca vê os dados do outro, e isso é verificado por testes automatizados.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Dados pessoais com cuidado (LGPD).</b> O telefone é opcional, não vai para os registros do sistema, e os dados de um cliente podem ser exportados ou anonimizados.</span></li>
+            </ul>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Meu papel</h4>
+            <p>
+              Projeto meu de ponta a ponta: levantamento de requisitos, arquitetura, banco de dados, servidor,
+              app do cliente, painel, testes, documentação e publicação.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Com o que foi feito</h4>
+            <dl class="case__tech">
+              <div><dt>React + Vite</dt><dd>as telas do cliente e do painel</dd></div>
+              <div><dt>Fastify + TypeScript</dt><dd>o servidor, que valida tudo</dd></div>
+              <div><dt>PostgreSQL + Prisma</dt><dd>o banco de dados</dd></div>
+              <div><dt>SSE</dt><dd>pedidos e status em tempo real</dd></div>
+              <div><dt>Vitest</dt><dd>110 testes automatizados passando</dd></div>
+              <div><dt>Render + Neon</dt><dd>hospedagem e banco na nuvem</dd></div>
+            </dl>
+          </div>
+
+          <div class="case__block case__block--next reveal">
+            <h4>Próximo passo</h4>
+            <p>
+              Hoje o Pix é copia e cola, e o caixa confere o pagamento. A confirmação automática pelo Mercado Pago,
+              com o dinheiro indo direto para a conta do restaurante, já está planejada e documentada.
+            </p>
+          </div>
+
+          <div class="case__links reveal">
+            <a class="btn btn--sm" href="https://sistema-atendimento-9b9r.onrender.com/landing" target="_blank" rel="noopener">Abrir o PedeJá<svg width="16" height="16" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            <small>Hospedado em um servidor gratuito: a primeira visita pode levar até 1 minuto para abrir.</small>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== Vimerc ===== -->
+      <article class="case case--flip" aria-labelledby="case-vimerc">
+        <div class="case__media reveal">
+          <div class="case__shot">
+            <img src="assets/projetos/vimerc.webp" alt="Página inicial do Vimerc, com o gerador de conteúdo e os passos de uso" width="1200" height="3750" loading="lazy" decoding="async">
+          </div>
+          <p class="case__caption">Print real da página inicial. <span class="hover-only">Passe o mouse para rolar.</span></p>
+        </div>
+
+        <div class="case__body">
+          <p class="case__meta reveal">Aplicação web com IA · Produto próprio</p>
+          <h3 class="case__title reveal" id="case-vimerc">Vimerc</h3>
+          <p class="case__status reveal"><span class="dot"></span>No ar · vimerc.com.br</p>
+          <p class="case__intro reveal">
+            Gerador de conteúdo para redes sociais com inteligência artificial, feito para criadores brasileiros.
+          </p>
+
+          <div class="case__block reveal">
+            <h4>O problema</h4>
+            <p>
+              Quem produz conteúdo todo dia trava na tela em branco: precisa de uma ideia, de um gancho que prenda
+              nos primeiros segundos, de roteiro, legenda e hashtags, e começar do zero toma tempo.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Como funciona</h4>
+            <ol class="case__flow">
+              <li>A pessoa escolhe o nicho (humor, games, motivacional, vlog e outros).</li>
+              <li>Descreve a ideia em uma frase e marca o que quer receber.</li>
+              <li>A IA devolve gancho, roteiro, legenda, hashtags e uma nota de estratégia, no tom daquele nicho.</li>
+              <li>O conteúdo fica salvo no histórico, pronto para copiar e postar.</li>
+            </ol>
+            <p class="case__note">
+              Tem login, planos com limite diário de gerações, assinatura mensal e um sistema de recompensas
+              (pontos, nível e sequência de dias) para incentivar o uso constante. Funciona no navegador e pode ser
+              instalado no celular.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Decisões que tomei e por quê</h4>
+            <ul class="case__list">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>A chave da IA nunca sai do servidor.</b> O navegador só pede a geração; quem fala com a IA é o servidor, que confere o login, o tamanho do pedido e o limite de uso.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>O plano só muda quando o pagamento é confirmado.</b> Quem libera o plano é o aviso do Stripe, com a assinatura conferida, nunca o navegador.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Na dúvida, bloqueia.</b> Se o banco não responder, a geração para em vez de ficar liberada, porque cada geração tem custo.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Pontos que não dá para fraudar.</b> Recompensas e sequência são calculadas no banco, com a data do servidor, e cada usuário só acessa o próprio conteúdo.</span></li>
+            </ul>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Meu papel</h4>
+            <p>
+              Projeto meu de ponta a ponta: produto, interface, integração com a IA, banco de dados, login,
+              pagamentos, testes e publicação no domínio próprio.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Com o que foi feito</h4>
+            <dl class="case__tech">
+              <div><dt>React + TypeScript</dt><dd>a interface</dd></div>
+              <div><dt>Express</dt><dd>o servidor, que fala com a IA</dd></div>
+              <div><dt>Claude API</dt><dd>a geração dos textos</dd></div>
+              <div><dt>Supabase</dt><dd>login e banco de dados</dd></div>
+              <div><dt>Stripe</dt><dd>assinatura mensal</dd></div>
+              <div><dt>GitHub Actions</dt><dd>checagem automática a cada envio</dd></div>
+            </dl>
+          </div>
+
+          <div class="case__links reveal">
+            <a class="btn btn--sm" href="https://www.vimerc.com.br" target="_blank" rel="noopener">Abrir o Vimerc<svg width="16" height="16" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== Marginália ===== -->
+      <article class="case" aria-labelledby="case-marginalia">
+        <div class="case__media reveal">
+          <div class="case__shot">
+            <img src="assets/projetos/marginalia.webp" alt="Página da banda Marginália, com o player das músicas, a apresentação da banda, os shows e o contato" width="1200" height="3038" loading="lazy" decoding="async">
+          </div>
+          <p class="case__caption">Print real da página no ar. <span class="hover-only">Passe o mouse para rolar.</span></p>
+        </div>
+
+        <div class="case__body">
+          <p class="case__meta reveal">Site de banda · Página única</p>
+          <h3 class="case__title reveal" id="case-marginalia">Marginália</h3>
+          <p class="case__status reveal"><span class="dot"></span>No ar</p>
+          <p class="case__intro reveal">
+            Página da Marginália, banda que mistura boombap, drumless, grime, funk e trap, para quem quer ouvir o som
+            e saber do próximo show.
+          </p>
+
+          <div class="case__block reveal">
+            <h4>O problema</h4>
+            <p>
+              As músicas estão no Spotify, os shows são avisados no Instagram e, na porta do show, não dá para ficar
+              passando link. A banda precisava de um endereço só para mandar quem quer conhecer o som.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Como funciona</h4>
+            <ol class="case__flow">
+              <li>A pessoa abre o link ou aponta a câmera para o QR Code do cartaz na entrada do show.</li>
+              <li>Ouve os singles ali mesmo, num carrossel com o player do Spotify.</li>
+              <li>Vê o próximo show em destaque; os que já aconteceram vão sozinhos para "Já rolou".</li>
+              <li>Chama a banda no Instagram para tocar em evento, festa ou bar.</li>
+            </ol>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Decisões que tomei e por quê</h4>
+            <ul class="case__list">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Tudo se edita em um lugar só.</b> Nome, músicas, shows, integrantes e links ficam num bloco no início do código. Para anunciar um show, basta acrescentar uma linha, sem mexer no visual.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>A agenda se organiza pela data.</b> A página compara a data de cada show com o dia de hoje e separa o que vem pela frente do que já passou.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>O cartaz sai da própria página.</b> Um endereço do site vira um cartaz pronto para imprimir, com o QR Code gerado na hora apontando para a página.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Uma música por vez.</b> Quando uma faixa começa a tocar, a outra pausa sozinha.</span></li>
+            </ul>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Meu papel</h4>
+            <p>
+              Criei a página inteira: estrutura, visual, player das músicas, agenda de shows, cartaz com QR Code e
+              publicação.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Com o que foi feito</h4>
+            <dl class="case__tech">
+              <div><dt>HTML, CSS e JavaScript</dt><dd>a página toda, sem framework</dd></div>
+              <div><dt>Spotify Embed</dt><dd>o player das músicas</dd></div>
+              <div><dt>qrcode-generator</dt><dd>o QR Code do cartaz</dd></div>
+              <div><dt>Vercel</dt><dd>a hospedagem</dd></div>
+            </dl>
+          </div>
+
+          <div class="case__links reveal">
+            <a class="btn btn--sm" href="https://marginalia-six-sigma.vercel.app" target="_blank" rel="noopener">Abrir a página da Marginália<svg width="16" height="16" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== App de agendamento (cliente) ===== -->
+      <article class="case case--flip" aria-labelledby="case-studio">
+        <div class="case__media reveal">
+          <div class="case__shot case__shot--still">
+            <img src="assets/projetos/studio.webp" alt="Duas telas do app no celular: o início, com evento, reposição disponível e compromissos, e a agenda da semana com as vagas de cada horário" width="1200" height="1500" loading="lazy" decoding="async">
+          </div>
+          <p class="case__caption">Telas reais do app em desenvolvimento, ainda com dados de exemplo.</p>
+        </div>
+
+        <div class="case__body">
+          <p class="case__meta reveal">App de agendamento (PWA) · Projeto para cliente</p>
+          <h3 class="case__title reveal" id="case-studio">Agenda de aulas para estúdio de treino</h3>
+          <p class="case__status case__status--dev reveal"><span class="dot"></span>Em desenvolvimento</p>
+          <p class="case__intro reveal">
+            App para um estúdio de personal training: os alunos marcam, desmarcam, remarcam e repõem aulas pelo
+            celular, e o dono organiza tudo num painel.
+          </p>
+
+          <div class="case__block reveal">
+            <h4>O problema</h4>
+            <p>
+              O estúdio tem 1 ou 2 vagas por horário. Cada aluno tem horários fixos e, quando desmarca dentro do prazo,
+              ganha o direito de repor a aula, com validade e limite. Controlar vagas, reposições e remarcações na mão
+              é fácil de errar.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Como vai funcionar</h4>
+            <ol class="case__flow">
+              <li>O aluno entra pelo celular com o número e um PIN de 4 dígitos.</li>
+              <li>Vê a agenda da semana com as vagas livres de cada horário.</li>
+              <li>Desmarca, remarca ou repõe uma aula em poucos toques; desmarcando no prazo, ganha uma reposição.</li>
+              <li>O dono cuida da grade, dos alunos, da chamada e das regras pelo painel.</li>
+            </ol>
+            <p class="case__note">
+              O protótipo foi aprovado pelo cliente, e o app do aluno já tem as telas de entrada, início, agenda,
+              minhas aulas e perfil, ainda com dados de exemplo. As próximas etapas ligam tudo ao banco de dados e
+              trazem o painel do dono e o lembrete antes da aula.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Decisões que tomei e por quê</h4>
+            <ul class="case__list">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>A última vaga não vai para dois alunos.</b> Se duas pessoas tentarem o mesmo horário no mesmo instante, o banco reserva a vaga numa operação só: uma consegue, a outra recebe "lotado".</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Remarcar não deixa ninguém sem aula.</b> Primeiro o app garante a vaga nova; só depois libera a antiga. Se a nova lotar, o aluno continua na original.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Entrar fácil, mas com segurança.</b> Número e PIN, em vez de senha difícil. Depois de 5 erros, o acesso fica bloqueado por 15 minutos, e a mensagem de erro não revela se o número é de aluno.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Um app só para Android e iPhone.</b> É instalado pelo navegador, direto na tela inicial, sem depender de loja de aplicativos.</span></li>
+            </ul>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Meu papel</h4>
+            <p>
+              Levantei as regras com o dono do estúdio, fiz o protótipo que o cliente aprovou, defini o escopo e estou
+              desenvolvendo o app e o painel, com uma versão de teste para o cliente a cada duas semanas.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Com o que está sendo feito</h4>
+            <dl class="case__tech">
+              <div><dt>React + TypeScript</dt><dd>o app do aluno e o painel</dd></div>
+              <div><dt>PWA</dt><dd>instala no celular sem loja</dd></div>
+              <div><dt>Fastify</dt><dd>o servidor</dd></div>
+              <div><dt>PostgreSQL (Neon)</dt><dd>o banco de dados</dd></div>
+              <div><dt>Prisma</dt><dd>mudanças no banco registradas e versionadas</dd></div>
+              <div><dt>Argon2</dt><dd>guarda o PIN embaralhado, nunca o número</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+
+      <div class="projects__cta reveal">
+        <p>Tem um problema parecido no seu negócio?</p>
+        <a href="#contato" class="btn">Conversar sobre o meu projeto</a>
+      </div>
+    </div>
+  </section>
+
   <div class="panel">
+    <!-- ================= SERVIÇOS ================= -->
+    <section class="services" id="servicos">
+      <div class="container">
+        <span class="eyebrow reveal">Serviços</span>
+        <h2 class="section-title reveal" style="--d:80ms">O que eu desenvolvo</h2>
+        <div class="services__grid">
+          <article class="service reveal">
+            <h3>Landing pages</h3>
+            <p>Uma página com um objetivo só: apresentar um produto, serviço ou lançamento e levar a pessoa até o contato.</p>
+            <p class="service__proof">Exemplos: esta página e a da banda <a href="#case-marginalia">Marginália</a>, feitas com HTML, CSS e JavaScript, sem framework.</p>
+          </article>
+          <article class="service reveal" style="--d:80ms">
+            <h3>Sites institucionais</h3>
+            <p>Algumas páginas para apresentar sua empresa, seus serviços e como falar com você, com a estrutura que o Google precisa para ler o site.</p>
+            <p class="service__proof">Feito para abrir bem no celular, onde está a maior parte das visitas.</p>
+          </article>
+          <article class="service reveal" style="--d:160ms">
+            <h3>Sistemas sob medida</h3>
+            <p>Para quando planilha e WhatsApp já não dão conta: pedidos, cadastros, painéis, login de usuários e pagamentos.</p>
+            <p class="service__proof">Exemplos reais: <a href="#case-pedeja">PedeJá</a>, <a href="#case-vimerc">Vimerc</a> e o <a href="#case-studio">app de agendamento</a> em desenvolvimento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= SOBRE ================= -->
     <section class="about" id="sobre">
       <div class="container about__grid">
         <div class="about__photo reveal">
           <!-- ✏️ Para trocar a foto, substitua assets/foto.webp -->
-          <img src="assets/foto.webp" alt="Foto de Alex sorrindo, de camisa preta" width="1086" height="1448" onerror="this.remove()">
+          <img src="assets/foto.webp" alt="Foto de Alexsander sorrindo, de camisa preta" width="1086" height="1448" loading="lazy" onerror="this.remove()">
           <span class="about__initials" aria-hidden="true">A</span>
         </div>
         <div>
           <span class="eyebrow reveal">Sobre mim</span>
-          <h2 class="section-title reveal" style="--d:80ms">Prazer, eu sou Alex.</h2>
-          <!-- ✏️ Escreva sua história aqui -->
+          <h2 class="section-title reveal" style="--d:80ms">Prazer, sou Alexsander.</h2>
           <p class="lead reveal" style="--d:140ms">
-            Sou desenvolvedor web e ajudo pequenos negócios, profissionais e empresas a terem
-            uma presença digital que realmente gera resultado. Cuido de tudo: do layout ao código,
-            da velocidade ao SEO, até o site estar no ar.
+            Estou no começo da carreira como desenvolvedor e não vou fingir o contrário. O que tenho para mostrar
+            são dois produtos completos que planejei, construí e coloquei no ar, com login, banco de dados,
+            pagamentos, testes automatizados e documentação. Também fiz a página da banda Marginália e estou
+            desenvolvendo um app de agendamento para um estúdio de treino.
           </p>
           <p class="lead reveal" style="--d:200ms">
-            Gosto de entregar com prazo claro, comunicação direta e um código que você não vai
-            precisar refazer daqui a seis meses.
+            Neles passei pelas partes difíceis de um projeto real: segurança, pagamentos, publicação e as correções
+            que só aparecem depois que gente de verdade começa a usar. Também aprendi a explicar cada decisão em
+            linguagem simples, sem esconder o que ainda falta.
+          </p>
+          <p class="lead reveal" style="--d:260ms">
+            Como estou construindo minha reputação, cada entrega pesa muito para mim. Você fala direto comigo do
+            começo ao fim, acompanha o andamento por um link de prévia e fica com o código e os acessos.
           </p>
           <div class="stats">
             <!-- ✏️ Só números reais: atualize conforme for entregando projetos -->
-            <div class="stat reveal"><b data-count="2">0</b><span>sistemas completos no ar</span></div>
-            <div class="stat reveal" style="--d:80ms"><b data-count="110">0<em>+</em></b><span>testes automatizados no PedeJá</span></div>
-            <div class="stat reveal" style="--d:160ms"><b data-count="0">0</b><span>apps para instalar: tudo roda no navegador</span></div>
-            <div class="stat reveal" style="--d:240ms"><b data-count="100">0<em>%</em></b><span>pensado para o celular</span></div>
+            <div class="stat reveal"><b data-count="3">3</b><span>projetos no ar para você abrir e testar</span></div>
+            <div class="stat reveal" style="--d:80ms"><b data-count="110">110</b><span>testes automatizados no PedeJá</span></div>
+            <div class="stat reveal" style="--d:160ms"><b data-count="1">1</b><span>pessoa do começo ao fim: quem conversa com você é quem programa</span></div>
           </div>
         </div>
       </div>
@@ -182,52 +569,55 @@
           <h2 class="section-title scrub" data-scrub>Do primeiro papo ao site no ar, sem enrolação</h2>
           <p class="lead">Um processo simples e transparente. Você sabe o que acontece em cada etapa e quando vai receber.</p>
         </div>
-        <ol class="steps" style="list-style:none;margin:0;padding:0">
+        <ol class="steps">
           <li class="step-item reveal">
-            <div class="step-item__icon"><span class="step-item__num">1</span><svg><use href="#i-chat"/></svg></div>
-            <div><h3>Conversa</h3><p>Entendo seu negócio, seu público e o objetivo do site. Sem formulário enorme: uma conversa rápida resolve.</p></div>
+            <div class="step-item__icon"><span class="step-item__num">1</span><svg aria-hidden="true"><use href="#i-chat"/></svg></div>
+            <div><h3>Conversa</h3><p>Entendo seu negócio, seu público e o objetivo do projeto. Sem formulário enorme: uma conversa rápida resolve.</p></div>
           </li>
           <li class="step-item reveal">
             <div class="step-item__icon"><span class="step-item__num">2</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
             <div><h3>Proposta</h3><p>Você recebe escopo, prazo e valor por escrito. Só começo depois que estiver tudo claro.</p></div>
           </li>
           <li class="step-item reveal">
             <div class="step-item__icon"><span class="step-item__num">3</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
             <div><h3>Design</h3><p>Monto o layout com a sua identidade visual e te mostro antes de programar.</p></div>
           </li>
           <li class="step-item reveal">
-            <div class="step-item__icon"><span class="step-item__num">4</span><svg><use href="#i-code"/></svg></div>
-            <div><h3>Desenvolvimento</h3><p>Código limpo, rápido e responsivo. Você acompanha a evolução por um link de prévia.</p></div>
+            <div class="step-item__icon"><span class="step-item__num">4</span><svg aria-hidden="true"><use href="#i-code"/></svg></div>
+            <div><h3>Desenvolvimento</h3><p>Desenvolvo em etapas, e você acompanha a evolução por um link de prévia.</p></div>
           </li>
           <li class="step-item reveal">
             <div class="step-item__icon"><span class="step-item__num">5</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
-            <div><h3>Publicação</h3><p>Coloco o site no ar com domínio, SSL e Google Analytics configurados, e testo tudo antes de entregar.</p></div>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+            <div><h3>Publicação</h3><p>Publico com domínio e HTTPS, testo no celular e no computador e te entrego os acessos.</p></div>
           </li>
         </ol>
       </div>
     </section>
 
     <!-- ================= DIFERENCIAIS ================= -->
-    <section class="features">
-      <div class="bigline" data-marquee-scroll>
+    <section class="features" aria-labelledby="features-title">
+      <h2 class="sr-only" id="features-title">Diferenciais</h2>
+      <div class="bigline" data-marquee-scroll aria-hidden="true">
         <span class="light">Bonito de ver.</span> <span class="bold">Feito para converter.</span>
       </div>
       <div class="container tabs" data-tabs>
         <div class="tabs__visual reveal">
-          <div class="tabs__panel is-active">
+          <div class="tabs__panel is-active" id="tab-panel-1" role="tabpanel" aria-labelledby="tab-1">
             <div class="mock">
               <div class="mock__bar"><i></i><i></i><i></i></div>
-              <div class="mock__score">
-                <div><b>98</b>Performance</div>
-                <div><b>100</b>SEO</div>
-                <div><b>96</b>Acessibilidade</div>
+              <div class="mock__body mock__code">
+                <div><span class="c">// esta página</span></div>
+                <div>html, css, js: <span class="s">"puros"</span>,</div>
+                <div>framework: <span class="k">null</span>,</div>
+                <div>codigo: <span class="s" data-peso>"poucos KB"</span>,</div>
+                <div>imagens: <span class="s">"WebP, sob demanda"</span></div>
               </div>
             </div>
           </div>
-          <div class="tabs__panel">
+          <div class="tabs__panel" id="tab-panel-2" role="tabpanel" aria-labelledby="tab-2">
             <div class="mock">
               <div class="mock__bar"><i></i><i></i><i></i></div>
               <div class="mock__body">
@@ -239,7 +629,7 @@
               </div>
             </div>
           </div>
-          <div class="tabs__panel">
+          <div class="tabs__panel" id="tab-panel-3" role="tabpanel" aria-labelledby="tab-3">
             <div class="mock">
               <div class="mock__bar"><i></i><i></i><i></i></div>
               <div class="mock__body mock__code">
@@ -252,41 +642,23 @@
             </div>
           </div>
         </div>
-        <div class="tabs__list" role="tablist">
-          <button class="tab is-active" role="tab" aria-selected="true">
-            <div class="tab__title">Rápido no celular</div>
-            <div class="tab__body"><div><p>Páginas leves, que carregam em segundos até no 4G. Google gosta, seu cliente também.</p><div class="tab__progress"><span></span></div></div></div>
+        <div class="tabs__list" role="tablist" aria-label="Diferenciais">
+          <button class="tab is-active" role="tab" id="tab-1" aria-controls="tab-panel-1" aria-selected="true">
+            <span class="tab__title">Rápido no celular</span>
+            <span class="tab__body"><span><span class="tab__text">Páginas leves, que abrem rápido até no 4G. Esta aqui não usa framework, e as imagens só carregam quando aparecem na tela.</span><span class="tab__progress"><span></span></span></span></span>
           </button>
-          <button class="tab" role="tab" aria-selected="false">
-            <div class="tab__title">Design que guia a ação</div>
-            <div class="tab__body"><div><p>Cada seção tem um objetivo: explicar, convencer e levar ao contato. Nada de enfeite sem função.</p><div class="tab__progress"><span></span></div></div></div>
+          <button class="tab" role="tab" id="tab-2" aria-controls="tab-panel-2" aria-selected="false" tabindex="-1">
+            <span class="tab__title">Design que guia a ação</span>
+            <span class="tab__body"><span><span class="tab__text">Cada seção tem um objetivo: explicar, convencer e levar ao contato. Nada de enfeite sem função.</span><span class="tab__progress"><span></span></span></span></span>
           </button>
-          <button class="tab" role="tab" aria-selected="false">
-            <div class="tab__title">Código que é seu</div>
-            <div class="tab__body"><div><p>Você fica com o código e os acessos. Sem amarras, sem mensalidade escondida.</p><div class="tab__progress"><span></span></div></div></div>
+          <button class="tab" role="tab" id="tab-3" aria-controls="tab-panel-3" aria-selected="false" tabindex="-1">
+            <span class="tab__title">Código que é seu</span>
+            <span class="tab__body"><span><span class="tab__text">Você fica com o código e os acessos. Sem amarras, sem mensalidade escondida.</span><span class="tab__progress"><span></span></span></span></span>
           </button>
         </div>
       </div>
     </section>
   </div>
-
-  <!-- ================= PROJETOS ================= -->
-  <section class="projects" id="projetos">
-    <div class="container">
-      <div class="projects__head">
-        <span class="eyebrow reveal">Portfólio</span>
-        <h2 class="section-title reveal" style="--d:80ms">Projetos que já estão no ar</h2>
-        <p class="lead reveal" style="--d:140ms">Uma seleção de trabalhos recentes. Passe o mouse para ver a página rolar.</p>
-      </div>
-      <div class="filters reveal" id="filters"></div>
-      <!-- ✏️ Os projetos são editados em script.js (CONFIG.projetos) -->
-      <div class="grid-projects" id="projects-grid"></div>
-      <div class="projects__cta reveal">
-        <a href="#contato" class="btn">Quero um site assim</a>
-        <small>Resposta em até 1 dia útil.</small>
-      </div>
-    </div>
-  </section>
 
   <!-- ================= FAQ ================= -->
   <section class="faq" id="faq">
@@ -297,19 +669,23 @@
       </div>
       <div class="faq__list">
         <details class="qa reveal">
-          <summary>Quanto tempo leva para fazer um site?</summary>
-          <p>Uma landing page costuma ficar pronta em 3 a 7 dias. Sites institucionais levam de 2 a 4 semanas, dependendo do número de páginas. O prazo exato vai na proposta.</p>
+          <summary>Você já fez projetos para clientes?</summary>
+          <p>Estou desenvolvendo o primeiro agora: um app de agendamento para um estúdio de treino, que você vê nos projetos acima. O PedeJá e o Vimerc são produtos meus, não encomendas, e foi neles que passei pelo ciclo completo, da ideia ao uso real. Por isso trabalho com proposta por escrito, entregas em etapas e um link de prévia: você vê o andamento do começo ao fim, sem precisar confiar no escuro.</p>
+        </details>
+        <details class="qa reveal">
+          <summary>Quanto tempo leva?</summary>
+          <p>Depende do escopo. Uma landing page é o projeto mais rápido; um sistema sob medida leva mais tempo. Depois da conversa inicial, o prazo vai por escrito na proposta, antes de começar.</p>
         </details>
         <details class="qa reveal">
           <summary>Quanto custa?</summary>
-          <p>Depende do escopo. Depois de uma conversa rápida eu envio uma proposta com valor fechado, sem surpresas no meio do caminho.</p>
+          <p>Depende do escopo. Depois de uma conversa rápida, eu envio uma proposta com valor fechado.</p>
         </details>
         <details class="qa reveal">
           <summary>O que eu preciso enviar para começar?</summary>
           <p>Seu logo, as cores da marca (se tiver) e os textos principais. Se ainda não tiver os textos, te ajudo a organizar o conteúdo.</p>
         </details>
         <details class="qa reveal">
-          <summary>O site vai funcionar bem no celular?</summary>
+          <summary>Vai funcionar bem no celular?</summary>
           <p>Sim. Todo projeto é pensado primeiro para o celular e testado em diferentes tamanhos de tela antes da entrega.</p>
         </details>
         <details class="qa reveal">
@@ -317,8 +693,8 @@
           <p>Posso cuidar de tudo ou publicar na hospedagem que você já usa. Os acessos ficam sempre no seu nome.</p>
         </details>
         <details class="qa reveal">
-          <summary>Posso pedir alterações depois que o site estiver no ar?</summary>
-          <p>Pode. Cada projeto inclui uma rodada de ajustes, e depois disso faço manutenção avulsa ou mensal, como preferir.</p>
+          <summary>Posso pedir alterações depois que estiver no ar?</summary>
+          <p>Pode. O que está incluído depois da entrega fica combinado na proposta, e depois disso continuo disponível para ajustes e manutenção.</p>
         </details>
       </div>
     </div>
@@ -329,12 +705,12 @@
     <div class="container">
       <div class="cta__box reveal">
         <h2>Bora tirar seu<br>projeto do papel?</h2>
-        <p class="lead">Me conta o que você precisa. Respondo em até 1 dia útil com os próximos passos.</p>
+        <p class="lead">Me conta o que você precisa. Quem responde sou eu, com perguntas sobre o seu projeto e os próximos passos.</p>
         <div class="cta__actions">
-          <a class="btn" data-link="whatsapp" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
-          <a class="btn btn--ghost" data-link="email"><svg width="18" height="18"><use href="#i-mail"/></svg>Enviar e-mail</a>
+          <a class="btn" data-link="whatsapp" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
+          <a class="btn btn--ghost" data-link="email"><svg width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg>Enviar e-mail</a>
         </div>
-        <p class="cta__email">ou escreva para <a data-link="email" data-show="email"></a></p>
+        <p class="cta__email">ou escreva para <a data-link="email" data-show="email">dev.alexsander1@gmail.com</a></p>
       </div>
     </div>
   </section>
@@ -342,7 +718,7 @@
 
 <footer class="footer">
   <div class="container footer__inner">
-    <span>© <span id="year"></span> Alex · Desenvolvedor Web</span>
+    <span>© <span id="year">2026</span> Alexsander Martins · Desenvolvedor web</span>
     <div class="footer__links">
       <a data-link="github" target="_blank" rel="noopener">GitHub</a>
       <a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
@@ -351,7 +727,7 @@
   </div>
 </footer>
 
-<a class="wa-float" data-link="whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-chat"/></svg></a>
+<a class="wa-float" data-link="whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-chat"/></svg></a>
 
 <script src="script.js"></script>
 </body>
