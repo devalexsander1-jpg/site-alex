@@ -269,3 +269,108 @@ if (form) {
   });
   form.addEventListener("submit", (e) => { e.preventDefault(); btnNext.click(); });
 }
+
+/* ---------- Carrossel de projetos ---------- */
+const carrossel = $(".pcarousel");
+if (carrossel) {
+  const trilho = $(".pcarousel__track", carrossel);
+  const [btnAnt, btnProx] = $$(".pcarousel__btn", carrossel);
+  const passo = () => {
+    const card = $(".pcard", trilho);
+    return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(trilho).columnGap || 0) : trilho.clientWidth;
+  };
+  const atualizar = () => {
+    const max = trilho.scrollWidth - trilho.clientWidth - 2;
+    btnAnt.disabled = trilho.scrollLeft <= 2;
+    btnProx.disabled = trilho.scrollLeft >= max;
+    // Sem nada para rolar (tela larga), as setas somem
+    carrossel.classList.toggle("is-static", max <= 0);
+  };
+  [btnAnt, btnProx].forEach((b) =>
+    b.addEventListener("click", () =>
+      trilho.scrollBy({ left: +b.dataset.dir * passo(), behavior: reduceMotion ? "auto" : "smooth" })
+    )
+  );
+  let espera;
+  trilho.addEventListener("scroll", () => { clearTimeout(espera); espera = setTimeout(atualizar, 60); }, { passive: true });
+  window.addEventListener("resize", atualizar);
+  atualizar();
+}
+
+/* ---------- Pop-up do estudo de caso ---------- */
+// Os estudos de caso completos estão no HTML (#estudos). Ao abrir um projeto,
+// o <article> é levado para dentro do <dialog>; ao fechar, volta para o lugar.
+const modal = $("#case-modal");
+const estudos = $("#estudos");
+if (modal && estudos && typeof modal.showModal === "function") {
+  document.documentElement.classList.add("has-modal");
+  const casos = $$(".case", estudos);
+  const conteudo = $(".modal__content", modal);
+  const contador = $(".modal__count", modal);
+  const marcadores = casos.map((c) => {
+    const m = document.createComment("lugar do estudo de caso");
+    c.before(m);
+    return m;
+  });
+  let atual = -1;
+  let origem = null;
+
+  const indice = (hash) => casos.findIndex((c) => c.getAttribute("aria-labelledby") === hash.replace("#", ""));
+  const devolver = () => { if (atual >= 0) marcadores[atual].after(casos[atual]); };
+
+  const mostrar = (i) => {
+    devolver();
+    atual = (i + casos.length) % casos.length;
+    const caso = casos[atual];
+    $$(".reveal", caso).forEach((el) => el.classList.add("is-in"));
+    conteudo.replaceChildren(caso);
+    modal.setAttribute("aria-labelledby", caso.getAttribute("aria-labelledby"));
+    contador.textContent = `${atual + 1} de ${casos.length}`;
+    $(".modal__inner", modal).scrollTop = 0;
+    history.replaceState(null, "", "#" + caso.getAttribute("aria-labelledby"));
+  };
+
+  const abrir = (i, quem) => {
+    origem = quem || document.activeElement;
+    mostrar(i);
+    if (!modal.open) {
+      document.documentElement.classList.add("modal-open");
+      modal.showModal();
+      $(".modal__close", modal).focus();
+    }
+  };
+
+  modal.addEventListener("close", () => {
+    devolver();
+    atual = -1;
+    document.documentElement.classList.remove("modal-open");
+    history.replaceState(null, "", location.pathname + location.search);
+    if (origem && origem.focus) origem.focus({ preventScroll: true });
+  });
+
+  // Cards, links dos serviços e qualquer link #case-… abrem o pop-up
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#case-"]');
+    if (!a) return;
+    const i = indice(a.getAttribute("href"));
+    if (i < 0) return;
+    e.preventDefault();
+    abrir(i, a);
+  });
+
+  $$(".modal__btn[data-step]", modal).forEach((b) =>
+    b.addEventListener("click", () => mostrar(atual + +b.dataset.step))
+  );
+  $(".modal__close", modal).addEventListener("click", () => modal.close());
+  // Clique fora da janela (no fundo escuro) fecha
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+  // Setas do teclado trocam de projeto (fora de campos e links de texto)
+  modal.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") mostrar(atual + 1);
+    if (e.key === "ArrowLeft") mostrar(atual - 1);
+  });
+
+  // Link direto para um projeto (ex.: site/#case-vimerc) já abre o pop-up
+  const inicial = indice(location.hash);
+  if (inicial >= 0) abrir(inicial, $(`.pcard__link[href="${location.hash}"]`));
+}

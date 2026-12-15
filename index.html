@@ -67,6 +67,8 @@
     <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
   </defs>
 </svg>
@@ -179,13 +181,89 @@
     <div class="container">
       <div class="projects__head">
         <span class="eyebrow reveal">Estudos de caso</span>
-        <h2 class="section-title reveal" style="--d:80ms">Quatro projetos, do problema à solução</h2>
+        <h2 class="section-title reveal" style="--d:80ms">Cinco projetos, do problema à solução</h2>
         <p class="lead reveal" style="--d:140ms">
-          Em vez de uma vitrine cheia de prints, prefiro mostrar em detalhe o que construí: o problema,
-          como funciona e as decisões por trás de cada parte. Dois são produtos meus, um é a página de uma banda e o último é um app que estou desenvolvendo para um cliente.
+          Dois produtos meus, a página de uma banda, um app que estou desenvolvendo para um cliente e uma proposta de site com agendamento.
+          Abra um projeto para ver o estudo de caso: o problema, como funciona e as decisões por trás de cada parte.
         </p>
       </div>
 
+      <!-- ===== Carrossel: cada card abre o estudo de caso num pop-up ===== -->
+      <div class="pcarousel reveal" role="region" aria-roledescription="carrossel" aria-label="Projetos">
+        <div class="pcarousel__bar">
+          <p class="pcarousel__hint">5 projetos · clique em um para ver o estudo de caso</p>
+          <div class="pcarousel__nav">
+            <button class="pcarousel__btn pcarousel__btn--prev" type="button" data-dir="-1" aria-label="Projetos anteriores"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+            <button class="pcarousel__btn" type="button" data-dir="1" aria-label="Próximos projetos"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+          </div>
+        </div>
+        <ul class="pcarousel__track">
+          <li class="pcard">
+            <a class="pcard__link" href="#case-pedeja" aria-haspopup="dialog">
+              <span class="pcard__img"><img src="assets/projetos/pedeja.webp" alt="" width="1200" height="4463" loading="lazy" decoding="async"></span>
+              <span class="pcard__body">
+                <span class="pcard__meta">SaaS para restaurantes · Produto próprio</span>
+                <span class="pcard__title">PedeJá</span>
+                <span class="pcard__status"><span class="dot"></span>No ar · MVP completo</span>
+                <span class="pcard__intro">Cardápio e pedidos por QR Code: o cliente pede pelo celular e o pedido chega na hora ao painel da equipe.</span>
+                <span class="pcard__more">Ver estudo de caso<svg width="16" height="16" aria-hidden="true"><use href="#i-chev"/></svg></span>
+              </span>
+            </a>
+          </li>
+          <li class="pcard">
+            <a class="pcard__link" href="#case-vimerc" aria-haspopup="dialog">
+              <span class="pcard__img"><img src="assets/projetos/vimerc.webp" alt="" width="1200" height="3750" loading="lazy" decoding="async"></span>
+              <span class="pcard__body">
+                <span class="pcard__meta">Aplicação web com IA · Produto próprio</span>
+                <span class="pcard__title">Vimerc</span>
+                <span class="pcard__status"><span class="dot"></span>No ar · vimerc.com.br</span>
+                <span class="pcard__intro">Gerador de conteúdo para redes sociais com inteligência artificial, feito para criadores brasileiros.</span>
+                <span class="pcard__more">Ver estudo de caso<svg width="16" height="16" aria-hidden="true"><use href="#i-chev"/></svg></span>
+              </span>
+            </a>
+          </li>
+          <li class="pcard">
+            <a class="pcard__link" href="#case-marginalia" aria-haspopup="dialog">
+              <span class="pcard__img"><img src="assets/projetos/marginalia.webp" alt="" width="1200" height="3038" loading="lazy" decoding="async"></span>
+              <span class="pcard__body">
+                <span class="pcard__meta">Site de banda · Página única</span>
+                <span class="pcard__title">Marginália</span>
+                <span class="pcard__status"><span class="dot"></span>No ar</span>
+                <span class="pcard__intro">Página da banda para ouvir as músicas, ver o próximo show e chamar para tocar.</span>
+                <span class="pcard__more">Ver estudo de caso<svg width="16" height="16" aria-hidden="true"><use href="#i-chev"/></svg></span>
+              </span>
+            </a>
+          </li>
+          <li class="pcard">
+            <a class="pcard__link" href="#case-studio" aria-haspopup="dialog">
+              <span class="pcard__img"><img src="assets/projetos/studio.webp" alt="" width="1200" height="1500" loading="lazy" decoding="async"></span>
+              <span class="pcard__body">
+                <span class="pcard__meta">App de agendamento (PWA) · Projeto para cliente</span>
+                <span class="pcard__title">Agenda de aulas para estúdio de treino</span>
+                <span class="pcard__status pcard__status--dev"><span class="dot"></span>Em desenvolvimento</span>
+                <span class="pcard__intro">Alunos marcam, remarcam e repõem aulas pelo celular; o dono organiza tudo num painel.</span>
+                <span class="pcard__more">Ver estudo de caso<svg width="16" height="16" aria-hidden="true"><use href="#i-chev"/></svg></span>
+              </span>
+            </a>
+          </li>
+          <li class="pcard">
+            <a class="pcard__link" href="#case-estetica" aria-haspopup="dialog">
+              <span class="pcard__img"><img src="assets/projetos/estetica.webp" alt="" width="1200" height="1500" loading="lazy" decoding="async"></span>
+              <span class="pcard__body">
+                <span class="pcard__meta">Site com agendamento · Demonstração</span>
+                <span class="pcard__title">Agendamento online para estética</span>
+                <span class="pcard__status pcard__status--dev"><span class="dot"></span>Proposta em apresentação</span>
+                <span class="pcard__intro">A cliente escolhe procedimento, dia e horário pelo site, e o pedido chega pronto no WhatsApp da profissional.</span>
+                <span class="pcard__more">Ver estudo de caso<svg width="16" height="16" aria-hidden="true"><use href="#i-chev"/></svg></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Estudos de caso completos. Com JavaScript, cada um abre no pop-up #case-modal;
+           sem JavaScript, aparecem aqui embaixo e os cards levam até eles. -->
+      <div class="cases" id="estudos">
       <!-- ===== PedeJá ===== -->
       <article class="case" aria-labelledby="case-pedeja">
         <div class="case__media reveal">
@@ -492,6 +570,83 @@
         </div>
       </article>
 
+
+      <!-- ===== Agendamento para estética (demonstração) ===== -->
+      <article class="case" aria-labelledby="case-estetica">
+        <div class="case__media reveal">
+          <div class="case__shot case__shot--still">
+            <img src="assets/projetos/estetica.webp" alt="Duas telas do agendamento no celular: a escolha de dia e horário para dois procedimentos e a revisão antes de confirmar" width="1200" height="1500" loading="lazy" decoding="async">
+          </div>
+          <p class="case__caption">Telas reais do agendamento, com dados de teste. O nome da profissional foi ocultado.</p>
+        </div>
+
+        <div class="case__body">
+          <p class="case__meta reveal">Site com agendamento · Demonstração</p>
+          <h3 class="case__title reveal" id="case-estetica">Agendamento online para estética</h3>
+          <p class="case__status case__status--dev reveal"><span class="dot"></span>Proposta em apresentação</p>
+          <p class="case__intro reveal">
+            Site para uma biomédica esteta em que a cliente escolhe o procedimento, o dia e o horário, e o pedido
+            chega pronto no WhatsApp da profissional.
+          </p>
+
+          <div class="case__block reveal">
+            <h4>O problema</h4>
+            <p>
+              A profissional agenda tudo pelo WhatsApp e não tem um sistema de agenda. Para marcar, a cliente precisa
+              mandar mensagem, perguntar o que existe, esperar a resposta e combinar o horário na conversa.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Como funciona</h4>
+            <ol class="case__flow">
+              <li>A cliente escolhe um ou mais procedimentos, por categoria ou pela busca.</li>
+              <li>Escolhe o dia e um horário para cada procedimento, dentro do horário de atendimento.</li>
+              <li>Informa o nome e o WhatsApp, sem criar conta.</li>
+              <li>Revisa e confirma: o pedido vai pronto para o WhatsApp da profissional, que confirma o horário.</li>
+            </ol>
+            <p class="case__note">
+              Como é uma demonstração, alguns horários aparecem ocupados de forma simulada; quem confirma o horário
+              de verdade é a profissional. Os agendamentos ficam salvos no celular da cliente, em "Meus agendamentos".
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Decisões que tomei e por quê</h4>
+            <ul class="case__list">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Preço só depois da avaliação.</b> A profissional não divulga valores, então o site mostra "Sob avaliação" e explica o motivo, em vez de inventar números.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Sem cadastro nem senha.</b> Nome e WhatsApp bastam, porque é por ali que a confirmação acontece.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Só horários possíveis.</b> Ao marcar mais de um procedimento, os horários que se sobrepõem somem, e o site não oferece horários com menos de 2 horas de antecedência.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Sem fotos de pacientes.</b> O site usa só fotos da profissional e de banco de imagens.</span></li>
+            </ul>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Meu papel</h4>
+            <p>
+              Fiz o site por iniciativa própria para apresentar à profissional, a partir das informações públicas do
+              perfil dela: visual, textos, fluxo de agendamento e publicação. Procedimentos, horários e contatos ficam
+              num arquivo de configuração, então o mesmo site pode ser adaptado a outro negócio.
+            </p>
+          </div>
+
+          <div class="case__block reveal">
+            <h4>Com o que foi feito</h4>
+            <dl class="case__tech">
+              <div><dt>HTML, CSS e JavaScript</dt><dd>o site e o agendamento, sem framework</dd></div>
+              <div><dt>Arquivo de configuração</dt><dd>procedimentos, horários e contatos num lugar só</dd></div>
+              <div><dt>WhatsApp</dt><dd>o pedido chega pronto para confirmar</dd></div>
+              <div><dt>Armazenamento do navegador</dt><dd>guarda os agendamentos no celular da cliente</dd></div>
+            </dl>
+          </div>
+
+          <div class="case__links reveal">
+            <small>O link não está público porque a proposta ainda não foi aprovada pela profissional.</small>
+          </div>
+        </div>
+      </article>
+      </div>
+
       <div class="projects__cta reveal">
         <p>Tem um problema parecido no seu negócio?</p>
         <a href="#contato" class="btn">Conversar sobre o meu projeto</a>
@@ -514,7 +669,7 @@
           <article class="service reveal" style="--d:80ms">
             <h3>Sites institucionais</h3>
             <p>Algumas páginas para apresentar sua empresa, seus serviços e como falar com você, com a estrutura que o Google precisa para ler o site.</p>
-            <p class="service__proof">Feito para abrir bem no celular, onde está a maior parte das visitas.</p>
+            <p class="service__proof">Exemplo: o <a href="#case-estetica">site com agendamento para estética</a>, feito para abrir bem no celular.</p>
           </article>
           <article class="service reveal" style="--d:160ms">
             <h3>Sistemas sob medida</h3>
@@ -728,6 +883,21 @@
 </footer>
 
 <a class="wa-float" data-link="whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-chat"/></svg></a>
+
+<!-- ================= POP-UP DO ESTUDO DE CASO ================= -->
+<dialog class="modal" id="case-modal">
+  <div class="modal__inner">
+    <div class="modal__bar">
+      <span class="modal__count" aria-live="polite"></span>
+      <div class="modal__actions">
+        <button class="modal__btn modal__btn--prev" type="button" data-step="-1" aria-label="Projeto anterior"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <button class="modal__btn" type="button" data-step="1" aria-label="Próximo projeto"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <button class="modal__btn modal__close" type="button" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+    <div class="modal__content"></div>
+  </div>
+</dialog>
 
 <script src="script.js"></script>
 </body>
