@@ -6,7 +6,7 @@
   <title>Alexsander Martins — Desenvolvedor web | Sites e sistemas sob medida</title>
   <meta name="description" content="Desenvolvedor web. Crio landing pages, sites e sistemas web, do planejamento à publicação. Veja em detalhe como construí o PedeJá, o Vimerc e a página da banda Marginália, e o app de agendamento que estou desenvolvendo para um estúdio de treino.">
   <meta name="author" content="Alexsander Martins Sales">
-  <meta name="theme-color" content="#19191e">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <!-- Prévia ao compartilhar o link (WhatsApp, LinkedIn etc.) -->
@@ -49,7 +49,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -69,6 +69,7 @@
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
   </defs>
 </svg>
@@ -83,91 +84,79 @@
       <a href="#sobre">Sobre</a>
       <a href="#processo">Como trabalho</a>
       <a href="#faq">Dúvidas</a>
-      <a href="#contato" class="btn">Fale comigo</a>
+      <a href="#contato" class="btn btn--sm">Fale comigo</a>
     </nav>
   </div>
 </header>
 
 <main id="conteudo">
   <!-- ================= HERO ================= -->
-  <section class="hero">
-    <span class="hero__dot" style="top:150px;left:42%" aria-hidden="true"></span>
-    <div class="container hero__grid">
-      <div>
-        <p class="hero__tag reveal"><span class="pulse"></span>Disponível para novos projetos</p>
-        <h1 class="reveal" style="--d:80ms">
-          Sites e sistemas<br>que trabalham<br>por <span class="highlight">você
-            <span class="highlight__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-          </span>
-        </h1>
-        <p class="lead reveal" style="--d:160ms">
-          Sou Alexsander, mas pode me chamar de Alex. Desenvolvo landing pages, sites e sistemas web,
-          do planejamento à publicação. Tenho três projetos no ar para você abrir e testar, entre eles um
-          sistema de pedidos para restaurantes e uma plataforma de conteúdo com IA, e estou desenvolvendo
-          um app de agendamento para um cliente.
-        </p>
-        <div class="hero__actions reveal" style="--d:220ms">
-          <a href="#projetos" class="btn btn--ghost btn--sm">Ver os projetos<svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="hero__socials reveal" style="--d:260ms">
-          <a class="chip-link" data-link="github" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-          <a class="chip-link" data-link="linkedin" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
-          <a class="chip-link" data-link="instagram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
-        </div>
+  <section class="hero" data-tone="black">
+    <!-- Mosaico com prints reais dos projetos (decorativo) -->
+    <div class="hero__mosaic" aria-hidden="true">
+      <div class="hero__col hero__col--side">
+        <span class="tile"><img src="assets/projetos/pedeja.webp" alt="" width="1200" height="4463" decoding="async"></span>
+        <span class="tile"><img src="assets/projetos/studio.webp" alt="" width="1200" height="1500" decoding="async"></span>
       </div>
+      <div class="hero__col hero__col--main">
+        <span class="tile tile--peek"><img src="assets/projetos/vimerc.webp" alt="" width="1200" height="3750" decoding="async"></span>
+        <span class="tile tile--main"><img src="assets/projetos/marginalia.webp" alt="" width="1200" height="3038" decoding="async" fetchpriority="high"></span>
+        <span class="tile tile--peek"><img src="assets/projetos/estetica.webp" alt="" width="1200" height="1500" decoding="async"></span>
+      </div>
+      <div class="hero__col hero__col--side hero__col--late">
+        <span class="tile"><img src="assets/projetos/estetica.webp" alt="" width="1200" height="1500" decoding="async"></span>
+        <span class="tile"><img src="assets/projetos/marginalia.webp" alt="" width="1200" height="3038" decoding="async"></span>
+      </div>
+    </div>
 
-      <!-- Formulário em etapas: no final abre o WhatsApp com a mensagem pronta -->
-      <form class="stepper reveal" style="--d:200ms" id="stepper" novalidate>
-        <p class="stepper__count">Etapa <span data-step-num>1</span> de 3</p>
-        <h2>Vamos tirar sua ideia do papel</h2>
-        <p class="stepper__sub">Leva menos de 1 minuto.</p>
-        <div class="stepper__bar" aria-hidden="true"><span class="is-done"></span><span></span><span></span></div>
+    <div class="container hero__content">
+      <h1 class="reveal">Sites e sistemas que trabalham por você</h1>
+      <p class="hero__lead reveal" style="--d:80ms">
+        Sou Alexsander, mas pode me chamar de Alex. Desenvolvo landing pages, sites e sistemas web,
+        do planejamento à publicação.
+      </p>
+      <div class="hero__actions reveal" style="--d:160ms">
+        <a href="#projetos" class="btn">Ver os projetos<svg width="16" height="16" aria-hidden="true"><use href="#i-right"/></svg></a>
+        <a href="#contato" class="btn btn--outline">Fale comigo</a>
+      </div>
+      <p class="hero__note reveal" style="--d:220ms"><span class="pulse"></span>Disponível para novos projetos</p>
+    </div>
+  </section>
 
-        <fieldset class="step is-active" data-step="1">
-          <legend class="step__q">O que você precisa?</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="tipo" value="Landing page"><span class="option__radio"></span>Landing page</label>
-            <label class="option"><input type="radio" name="tipo" value="Site institucional"><span class="option__radio"></span>Site institucional</label>
-            <label class="option"><input type="radio" name="tipo" value="Loja virtual"><span class="option__radio"></span>Loja virtual</label>
-            <label class="option"><input type="radio" name="tipo" value="Sistema / aplicação web"><span class="option__radio"></span>Sistema / aplicação web</label>
-          </div>
-        </fieldset>
-
-        <fieldset class="step" data-step="2">
-          <legend class="step__q">Para quando?</legend>
-          <div class="options">
-            <label class="option"><input type="radio" name="prazo" value="O quanto antes"><span class="option__radio"></span>O quanto antes</label>
-            <label class="option"><input type="radio" name="prazo" value="Nas próximas semanas"><span class="option__radio"></span>Nas próximas semanas</label>
-            <label class="option"><input type="radio" name="prazo" value="Ainda estou planejando"><span class="option__radio"></span>Ainda estou planejando</label>
-          </div>
-        </fieldset>
-
-        <fieldset class="step" data-step="3">
-          <legend class="step__q">Como posso te chamar?</legend>
-          <div class="field">
-            <label for="f-nome">Seu nome</label>
-            <input id="f-nome" name="nome" type="text" placeholder="Ex.: Mariana" autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="f-msg">Conte um pouco do projeto <span style="color:var(--muted)">(opcional)</span></label>
-            <textarea id="f-msg" name="mensagem" placeholder="Ex.: preciso de uma página para lançar meu curso"></textarea>
-          </div>
-        </fieldset>
-
-        <p class="stepper__error" data-error role="alert"></p>
-        <div class="stepper__actions">
-          <button type="button" class="btn btn--ghost" data-back hidden aria-label="Voltar">←</button>
-          <button type="button" class="btn" data-next>Continuar</button>
-        </div>
-        <p class="stepper__note">Você será levado ao WhatsApp com a mensagem pronta.</p>
-      </form>
+  <!-- ================= SERVIÇOS ================= -->
+  <section class="services" id="servicos" data-tone="black">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title reveal">O que eu desenvolvo</h2>
+        <p class="lead reveal" style="--d:80ms">
+          Do planejamento à publicação. Tenho três projetos no ar para você abrir e testar, entre eles um sistema
+          de pedidos para restaurantes e uma plataforma de conteúdo com IA, e estou desenvolvendo um app de
+          agendamento para um cliente.
+        </p>
+      </div>
+      <div class="services__grid">
+        <article class="service reveal">
+          <h3>Landing pages</h3>
+          <p>Uma página com um objetivo só: apresentar um produto, serviço ou lançamento e levar a pessoa até o contato.</p>
+          <p class="service__proof">Exemplos: esta página e a da banda <a href="#case-marginalia">Marginália</a>, feitas com HTML, CSS e JavaScript, sem framework.</p>
+        </article>
+        <article class="service reveal" style="--d:80ms">
+          <h3>Sites institucionais</h3>
+          <p>Algumas páginas para apresentar sua empresa, seus serviços e como falar com você, com a estrutura que o Google precisa para ler o site.</p>
+          <p class="service__proof">Exemplo: o <a href="#case-estetica">site com agendamento para estética</a>, feito para abrir bem no celular.</p>
+        </article>
+        <article class="service reveal" style="--d:160ms">
+          <h3>Sistemas sob medida</h3>
+          <p>Para quando planilha e WhatsApp já não dão conta: pedidos, cadastros, painéis, login de usuários e pagamentos.</p>
+          <p class="service__proof">Exemplos reais: <a href="#case-pedeja">PedeJá</a>, <a href="#case-vimerc">Vimerc</a> e o <a href="#case-studio">app de agendamento</a> em desenvolvimento.</p>
+        </article>
+      </div>
     </div>
   </section>
 
   <!-- ================= TECNOLOGIAS ================= -->
-  <section class="stack" aria-labelledby="stack-title">
+  <section class="stack" aria-labelledby="stack-title" data-tone="black">
     <div class="container">
-      <p class="eyebrow--line reveal"><span class="eyebrow">Ferramentas</span></p>
       <h2 class="stack__title reveal" id="stack-title">Tecnologias que usei nos projetos abaixo</h2>
     </div>
     <div class="marquee reveal">
@@ -177,11 +166,10 @@
   </section>
 
   <!-- ================= ESTUDOS DE CASO ================= -->
-  <section class="projects" id="projetos">
+  <section class="projects" id="projetos" data-tone="olive">
     <div class="container">
-      <div class="projects__head">
-        <span class="eyebrow reveal">Estudos de caso</span>
-        <h2 class="section-title reveal" style="--d:80ms">Cinco projetos, do problema à solução</h2>
+      <div class="section-head">
+        <h2 class="section-title reveal">Cinco projetos, do problema à solução</h2>
         <p class="lead reveal" style="--d:140ms">
           Dois produtos meus, a página de uma banda, um app que estou desenvolvendo para um cliente e uma proposta de site com agendamento.
           Abra um projeto para ver o estudo de caso: o problema, como funciona e as decisões por trás de cada parte.
@@ -649,47 +637,22 @@
 
       <div class="projects__cta reveal">
         <p>Tem um problema parecido no seu negócio?</p>
-        <a href="#contato" class="btn">Conversar sobre o meu projeto</a>
+        <a href="#contato" class="btn btn--outline">Conversar sobre o meu projeto<svg width="16" height="16" aria-hidden="true"><use href="#i-right"/></svg></a>
       </div>
     </div>
   </section>
 
   <div class="panel">
-    <!-- ================= SERVIÇOS ================= -->
-    <section class="services" id="servicos">
-      <div class="container">
-        <span class="eyebrow reveal">Serviços</span>
-        <h2 class="section-title reveal" style="--d:80ms">O que eu desenvolvo</h2>
-        <div class="services__grid">
-          <article class="service reveal">
-            <h3>Landing pages</h3>
-            <p>Uma página com um objetivo só: apresentar um produto, serviço ou lançamento e levar a pessoa até o contato.</p>
-            <p class="service__proof">Exemplos: esta página e a da banda <a href="#case-marginalia">Marginália</a>, feitas com HTML, CSS e JavaScript, sem framework.</p>
-          </article>
-          <article class="service reveal" style="--d:80ms">
-            <h3>Sites institucionais</h3>
-            <p>Algumas páginas para apresentar sua empresa, seus serviços e como falar com você, com a estrutura que o Google precisa para ler o site.</p>
-            <p class="service__proof">Exemplo: o <a href="#case-estetica">site com agendamento para estética</a>, feito para abrir bem no celular.</p>
-          </article>
-          <article class="service reveal" style="--d:160ms">
-            <h3>Sistemas sob medida</h3>
-            <p>Para quando planilha e WhatsApp já não dão conta: pedidos, cadastros, painéis, login de usuários e pagamentos.</p>
-            <p class="service__proof">Exemplos reais: <a href="#case-pedeja">PedeJá</a>, <a href="#case-vimerc">Vimerc</a> e o <a href="#case-studio">app de agendamento</a> em desenvolvimento.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
     <!-- ================= SOBRE ================= -->
-    <section class="about" id="sobre">
+    <section class="about" id="sobre" data-tone="black">
       <div class="container about__grid">
         <div class="about__photo reveal">
           <!-- ✏️ Para trocar a foto, substitua assets/foto.webp -->
-          <img src="assets/foto.webp" alt="Foto de Alexsander sorrindo, de camisa preta" width="1086" height="1448" loading="lazy" onerror="this.remove()">
+          <img src="assets/foto.webp" alt="Foto de Alexsander sorrindo, de camisa preta" width="1086" height="1448" loading="lazy" data-some-se-falhar>
           <span class="about__initials" aria-hidden="true">A</span>
         </div>
         <div>
-          <span class="eyebrow reveal">Sobre mim</span>
           <h2 class="section-title reveal" style="--d:80ms">Prazer, sou Alexsander.</h2>
           <p class="lead reveal" style="--d:140ms">
             Estou no começo da carreira como desenvolvedor e não vou fingir o contrário. O que tenho para mostrar
@@ -717,10 +680,9 @@
     </section>
 
     <!-- ================= PROCESSO ================= -->
-    <section class="process" id="processo">
+    <section class="process" id="processo" data-tone="brown">
       <div class="container process__grid">
         <div class="process__aside">
-          <span class="eyebrow">Como trabalho</span>
           <h2 class="section-title scrub" data-scrub>Do primeiro papo ao site no ar, sem enrolação</h2>
           <p class="lead">Um processo simples e transparente. Você sabe o que acontece em cada etapa e quando vai receber.</p>
         </div>
@@ -753,7 +715,7 @@
     </section>
 
     <!-- ================= DIFERENCIAIS ================= -->
-    <section class="features" aria-labelledby="features-title">
+    <section class="features" aria-labelledby="features-title" data-tone="black">
       <h2 class="sr-only" id="features-title">Diferenciais</h2>
       <div class="bigline" data-marquee-scroll aria-hidden="true">
         <span class="light">Bonito de ver.</span> <span class="bold">Feito para converter.</span>
@@ -816,11 +778,10 @@
   </div>
 
   <!-- ================= FAQ ================= -->
-  <section class="faq" id="faq">
+  <section class="faq" id="faq" data-tone="black">
     <div class="container faq__grid">
       <div>
-        <span class="eyebrow reveal">Dúvidas?</span>
-        <h2 class="section-title reveal" style="--d:80ms">Perguntas frequentes</h2>
+        <h2 class="section-title reveal">Perguntas frequentes</h2>
       </div>
       <div class="faq__list">
         <details class="qa reveal">
@@ -855,29 +816,108 @@
     </div>
   </section>
 
-  <!-- ================= CTA / CONTATO ================= -->
-  <section class="cta" id="contato">
-    <div class="container">
-      <div class="cta__box reveal">
-        <h2>Bora tirar seu<br>projeto do papel?</h2>
-        <p class="lead">Me conta o que você precisa. Quem responde sou eu, com perguntas sobre o seu projeto e os próximos passos.</p>
-        <div class="cta__actions">
+  <!-- ================= CONTATO ================= -->
+  <section class="cta" id="contato" data-tone="olive">
+    <div class="container cta__grid">
+      <div class="cta__text">
+        <h2 class="section-title reveal">Bora tirar seu projeto do papel?</h2>
+        <p class="lead reveal" style="--d:80ms">Me conta o que você precisa. Quem responde sou eu, com perguntas sobre o seu projeto e os próximos passos.</p>
+        <div class="cta__actions reveal" style="--d:140ms">
           <a class="btn" data-link="whatsapp" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
-          <a class="btn btn--ghost" data-link="email"><svg width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg>Enviar e-mail</a>
+          <a class="btn btn--outline" data-link="email"><svg width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg>Enviar e-mail</a>
         </div>
-        <p class="cta__email">ou escreva para <a data-link="email" data-show="email">dev.alexsander1@gmail.com</a></p>
+        <p class="cta__email reveal">ou escreva para <a data-link="email" data-show="email">dev.alexsander1@gmail.com</a></p>
+        <div class="cta__socials reveal">
+          <a class="chip-link" data-link="github" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          <a class="chip-link" data-link="linkedin" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+          <a class="chip-link" data-link="instagram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
+        </div>
       </div>
+
+        <!-- Formulário em etapas: no final abre o WhatsApp com a mensagem pronta -->
+        <form class="stepper reveal" id="stepper" novalidate>
+          <p class="stepper__count">Etapa <span data-step-num>1</span> de 3</p>
+          <h2>Vamos tirar sua ideia do papel</h2>
+          <p class="stepper__sub">Leva menos de 1 minuto.</p>
+          <div class="stepper__bar" aria-hidden="true"><span class="is-done"></span><span></span><span></span></div>
+
+          <fieldset class="step is-active" data-step="1">
+            <legend class="step__q">O que você precisa?</legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="tipo" value="Landing page"><span class="option__radio"></span>Landing page</label>
+              <label class="option"><input type="radio" name="tipo" value="Site institucional"><span class="option__radio"></span>Site institucional</label>
+              <label class="option"><input type="radio" name="tipo" value="Loja virtual"><span class="option__radio"></span>Loja virtual</label>
+              <label class="option"><input type="radio" name="tipo" value="Sistema / aplicação web"><span class="option__radio"></span>Sistema / aplicação web</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="2">
+            <legend class="step__q">Para quando?</legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="prazo" value="O quanto antes"><span class="option__radio"></span>O quanto antes</label>
+              <label class="option"><input type="radio" name="prazo" value="Nas próximas semanas"><span class="option__radio"></span>Nas próximas semanas</label>
+              <label class="option"><input type="radio" name="prazo" value="Ainda estou planejando"><span class="option__radio"></span>Ainda estou planejando</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="3">
+            <legend class="step__q">Como posso te chamar?</legend>
+            <div class="field">
+              <label for="f-nome">Seu nome</label>
+              <input id="f-nome" name="nome" type="text" placeholder="Ex.: Mariana" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="f-msg">Conte um pouco do projeto <span style="color:var(--muted)">(opcional)</span></label>
+              <textarea id="f-msg" name="mensagem" placeholder="Ex.: preciso de uma página para lançar meu curso"></textarea>
+            </div>
+          </fieldset>
+
+          <p class="stepper__error" data-error role="alert"></p>
+          <div class="stepper__actions">
+            <button type="button" class="btn btn--ghost" data-back hidden aria-label="Voltar">←</button>
+            <button type="button" class="btn" data-next>Continuar</button>
+          </div>
+          <p class="stepper__note">Você será levado ao WhatsApp com a mensagem pronta.</p>
+        </form>
     </div>
   </section>
 </main>
 
 <footer class="footer">
-  <div class="container footer__inner">
-    <span>© <span id="year">2026</span> Alexsander Martins · Desenvolvedor web</span>
-    <div class="footer__links">
-      <a data-link="github" target="_blank" rel="noopener">GitHub</a>
-      <a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
-      <a data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="#top" class="logo">alex.dev</a>
+        <p>Alexsander Martins · Desenvolvedor web. Landing pages, sites e sistemas, do planejamento à publicação.</p>
+      </div>
+      <nav class="footer__col" aria-label="Seções">
+        <h3>Navegação</h3>
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#processo">Como trabalho</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+      <nav class="footer__col" aria-label="Projetos">
+        <h3>Projetos</h3>
+        <a href="#case-pedeja">PedeJá</a>
+        <a href="#case-vimerc">Vimerc</a>
+        <a href="#case-marginalia">Marginália</a>
+        <a href="#case-studio">App de agendamento</a>
+        <a href="#case-estetica">Agendamento para estética</a>
+      </nav>
+      <div class="footer__col">
+        <h3>Contato</h3>
+        <a data-link="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a data-link="email">E-mail</a>
+        <a data-link="github" target="_blank" rel="noopener">GitHub</a>
+        <a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        <a data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> Alexsander Martins</span>
+      <span>Feito com HTML, CSS e JavaScript, sem framework.</span>
     </div>
   </div>
 </footer>

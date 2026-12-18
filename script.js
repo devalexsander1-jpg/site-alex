@@ -26,6 +26,13 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Foto que não carregou some, em vez de mostrar o ícone de imagem quebrada.
+// (Fica aqui, e não num onerror="" no HTML, porque a Content-Security-Policy bloqueia JS dentro do HTML.)
+$$("img[data-some-se-falhar]").forEach((img) => {
+  if (img.complete && img.naturalWidth === 0) img.remove();
+  else img.addEventListener("error", () => img.remove(), { once: true });
+});
+
 const waLink = (texto) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`;
 
 /* ---------- Links de contato ---------- */
@@ -373,4 +380,28 @@ if (modal && estudos && typeof modal.showModal === "function") {
   // Link direto para um projeto (ex.: site/#case-vimerc) já abre o pop-up
   const inicial = indice(location.hash);
   if (inicial >= 0) abrir(inicial, $(`.pcard__link[href="${location.hash}"]`));
+}
+
+/* ---------- Fundo que muda de tom conforme a seção ---------- */
+// Cada seção diz o tom em data-tone; o <body> troca de cor quando ela chega ao meio da tela.
+const tons = $$("[data-tone]");
+if (tons.length && "IntersectionObserver" in window) {
+  const tomObs = new IntersectionObserver(
+    (entries) => entries.forEach((en) => { if (en.isIntersecting) document.body.dataset.tone = en.target.dataset.tone; }),
+    { rootMargin: "-50% 0px -50% 0px" }
+  );
+  tons.forEach((s) => tomObs.observe(s));
+}
+
+/* ---------- Mosaico do topo: afasta de leve ao rolar ---------- */
+const heroEl = $(".hero");
+if (heroEl && !reduceMotion) {
+  let pedido = 0;
+  const atualizarHero = () => {
+    pedido = 0;
+    const p = Math.min(Math.max(window.scrollY / heroEl.offsetHeight, 0), 1);
+    heroEl.style.setProperty("--hp", p.toFixed(3));
+  };
+  window.addEventListener("scroll", () => { if (!pedido) pedido = requestAnimationFrame(atualizarHero); }, { passive: true });
+  atualizarHero();
 }
